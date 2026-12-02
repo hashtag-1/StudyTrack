@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "csc376",
+  "code": "CSC376",
+  "name": "Compiler Design and Construction",
+  "nature": "Theory + Lab",
+  "creditHours": 3,
+  "fullMarks": "60 + 20 + 20",
+  "passMarks": "24 + 8 + 8",
+  "courseDescription": "This course is designed to develop acquaintance with fundamental concepts of compiler design. The course starts with the basic concepts and also includes different phases of compilers like lexical analysis, syntax analysis, syntax-directed translation, type checking etc. in detail.",
+  "courseObjectives": [
+    "To develop knowledge in compiler design",
+    "To develop lexical analyzers, parsers, and small compilers using different tools",
+    "To develop lexical analyzers, parsers, and small compilers by using general purpose programming languages."
+  ],
+  "extractionNotes": [
+    "Line-break hyphens lost in text extraction were restored (e.g. M-Commerce, E-distributer, E-Panchyat). Other original spellings are preserved as written in the source.",
+    "Units are untitled in the source. Intermediate-code-generation items for Declarations, Assignments, Control Flow, Boolean Expressions and Procedure Calls were listed as one phrase in the source and are split here for tracking."
+  ],
+  "units": [
+    {
+      "id": "csc376.u01",
+      "number": 1,
+      "title": null,
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc376.u01.t01",
+          "title": "1.1 Compiler Structure",
+          "subtopics": [
+            {
+              "id": "csc376.u01.t01.s01",
+              "title": "Analysis and Synthesis Model of Compilation"
+            },
+            {
+              "id": "csc376.u01.t01.s02",
+              "title": "different sub-phases within analysis and synthesis phases"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u01.t02",
+          "title": "1.2 Basic concepts related to Compiler",
+          "subtopics": [
+            {
+              "id": "csc376.u01.t02.s01",
+              "title": "interpreter"
+            },
+            {
+              "id": "csc376.u01.t02.s02",
+              "title": "simple One-Pass Compiler"
+            },
+            {
+              "id": "csc376.u01.t02.s03",
+              "title": "preprocessor"
+            },
+            {
+              "id": "csc376.u01.t02.s04",
+              "title": "macros"
+            },
+            {
+              "id": "csc376.u01.t02.s05",
+              "title": "symbol table"
+            },
+            {
+              "id": "csc376.u01.t02.s06",
+              "title": "error handler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc376.u02",
+      "number": 2,
+      "title": null,
+      "hours": 22,
+      "topics": [
+        {
+          "id": "csc376.u02.t01",
+          "title": "2.1 Lexical Analysis",
+          "subtopics": [
+            {
+              "id": "csc376.u02.t01.s01",
+              "title": "Its role"
+            },
+            {
+              "id": "csc376.u02.t01.s02",
+              "title": "Specification and Recognition of tokens"
+            },
+            {
+              "id": "csc376.u02.t01.s03",
+              "title": "Input Buffer"
+            },
+            {
+              "id": "csc376.u02.t01.s04",
+              "title": "Finite Automata relevant to compiler construction syntactic specification of languages"
+            },
+            {
+              "id": "csc376.u02.t01.s05",
+              "title": "Optimization of DFA based pattern matchers"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u02.t02",
+          "title": "2.2 Syntax Analysis",
+          "subtopics": [
+            {
+              "id": "csc376.u02.t02.s01",
+              "title": "Its role"
+            },
+            {
+              "id": "csc376.u02.t02.s02",
+              "title": "Basic parsing techniques: Problem of Left Recursion"
+            },
+            {
+              "id": "csc376.u02.t02.s03",
+              "title": "Left Factoring"
+            },
+            {
+              "id": "csc376.u02.t02.s04",
+              "title": "Ambiguous Grammar"
+            },
+            {
+              "id": "csc376.u02.t02.s05",
+              "title": "Top-down parsing"
+            },
+            {
+              "id": "csc376.u02.t02.s06",
+              "title": "Bottom-up parsing"
+            },
+            {
+              "id": "csc376.u02.t02.s07",
+              "title": "LR parsing"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u02.t03",
+          "title": "2.3 Semantic Analysis",
+          "subtopics": [
+            {
+              "id": "csc376.u02.t03.s01",
+              "title": "Static & Dynamic Checks"
+            },
+            {
+              "id": "csc376.u02.t03.s02",
+              "title": "Typical Semantic errors"
+            },
+            {
+              "id": "csc376.u02.t03.s03",
+              "title": "Scoping"
+            },
+            {
+              "id": "csc376.u02.t03.s04",
+              "title": "Type Checking"
+            },
+            {
+              "id": "csc376.u02.t03.s05",
+              "title": "Syntax directed definitions (SDD) & Translation (SDT)"
+            },
+            {
+              "id": "csc376.u02.t03.s06",
+              "title": "Attribute Types: Synthesized & Inherited"
+            },
+            {
+              "id": "csc376.u02.t03.s07",
+              "title": "Annotated Parse Tree"
+            },
+            {
+              "id": "csc376.u02.t03.s08",
+              "title": "S-attributed and L-attributed grammar"
+            },
+            {
+              "id": "csc376.u02.t03.s09",
+              "title": "Applications of syntax directed translation"
+            },
+            {
+              "id": "csc376.u02.t03.s10",
+              "title": "Type Systems"
+            },
+            {
+              "id": "csc376.u02.t03.s11",
+              "title": "Type Checking and Conversion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc376.u03",
+      "number": 3,
+      "title": null,
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc376.u03.t01",
+          "title": "3.1 Symbol Table Design",
+          "subtopics": [
+            {
+              "id": "csc376.u03.t01.s01",
+              "title": "Function of Symbol Table"
+            },
+            {
+              "id": "csc376.u03.t01.s02",
+              "title": "Information provided by Symbol Table"
+            },
+            {
+              "id": "csc376.u03.t01.s03",
+              "title": "Attributes and Data Structures for symbol table"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u03.t02",
+          "title": "3.2 Run–time storage management"
+        }
+      ]
+    },
+    {
+      "id": "csc376.u04",
+      "number": 4,
+      "title": null,
+      "hours": 16,
+      "topics": [
+        {
+          "id": "csc376.u04.t01",
+          "title": "4.1 Intermediate Code Generator",
+          "subtopics": [
+            {
+              "id": "csc376.u04.t01.s01",
+              "title": "High-level and Low-level Intermediate representation"
+            },
+            {
+              "id": "csc376.u04.t01.s02",
+              "title": "Syntax tree & DAG representations"
+            },
+            {
+              "id": "csc376.u04.t01.s03",
+              "title": "Three-address code"
+            },
+            {
+              "id": "csc376.u04.t01.s04",
+              "title": "Quadruples"
+            },
+            {
+              "id": "csc376.u04.t01.s05",
+              "title": "Triples"
+            },
+            {
+              "id": "csc376.u04.t01.s06",
+              "title": "SDT for intermediate code"
+            },
+            {
+              "id": "csc376.u04.t01.s07",
+              "title": "Intermediate code generation for Declarations"
+            },
+            {
+              "id": "csc376.u04.t01.s08",
+              "title": "Intermediate code generation for Assignments"
+            },
+            {
+              "id": "csc376.u04.t01.s09",
+              "title": "Intermediate code generation for Control Flow"
+            },
+            {
+              "id": "csc376.u04.t01.s10",
+              "title": "Intermediate code generation for Boolean Expressions"
+            },
+            {
+              "id": "csc376.u04.t01.s11",
+              "title": "Intermediate code generation for Procedure Calls"
+            },
+            {
+              "id": "csc376.u04.t01.s12",
+              "title": "Back patching"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u04.t02",
+          "title": "4.2 Code Generator",
+          "subtopics": [
+            {
+              "id": "csc376.u04.t02.s01",
+              "title": "Factors affecting a code generator"
+            },
+            {
+              "id": "csc376.u04.t02.s02",
+              "title": "Target Language"
+            },
+            {
+              "id": "csc376.u04.t02.s03",
+              "title": "Basic blocks and flow graphs"
+            },
+            {
+              "id": "csc376.u04.t02.s04",
+              "title": "Dynamic programming code-generation algorithm"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u04.t03",
+          "title": "4.3 Code Optimization",
+          "subtopics": [
+            {
+              "id": "csc376.u04.t03.s01",
+              "title": "Need and criteria of Code Optimization"
+            },
+            {
+              "id": "csc376.u04.t03.s02",
+              "title": "Basic optimization techniques"
+            }
+          ]
+        },
+        {
+          "id": "csc376.u04.t04",
+          "title": "4.4 Case Studies of some compilers",
+          "subtopics": [
+            {
+              "id": "csc376.u04.t04.s01",
+              "title": "C compiler"
+            },
+            {
+              "id": "csc376.u04.t04.s02",
+              "title": "C++ complier"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}

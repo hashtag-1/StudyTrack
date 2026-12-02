@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "id": "csc377",
+  "code": "CSC377",
+  "name": "E-Governance",
+  "nature": "Theory + Lab",
+  "creditHours": 3,
+  "fullMarks": "60 + 20 + 20",
+  "passMarks": "24 + 8 + 8",
+  "courseDescription": "This course familiarizes students with different concepts of E-Government and E-Governance, different E-Governance models and infrastructure development, E-government security, and data warehousing and data mining for e-governance.",
+  "courseObjectives": [
+    "To develop knowledge of e-governance and e-government",
+    "To know different e-governance models and infrastructure development",
+    "To implement security and use data warehousing and mining in e-governance"
+  ],
+  "extractionNotes": [
+    "Line-break hyphens lost in text extraction were restored (e.g. M-Commerce, E-distributer, E-Panchyat). Other original spellings are preserved as written in the source.",
+    "In the source, 'National Informatics, Centre E-Governance initiative in USA' has a misplaced comma; read here as 'National Informatics Centre' and 'E-Governance initiative in USA'."
+  ],
+  "units": [
+    {
+      "id": "csc377.u01",
+      "number": 1,
+      "title": "Introduction to E-Government and E-Governance",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc377.u01.t01",
+          "title": "Difference between E-Government and E-Governance"
+        },
+        {
+          "id": "csc377.u01.t02",
+          "title": "E-Government as Information System"
+        },
+        {
+          "id": "csc377.u01.t03",
+          "title": "Benefits of E-Government"
+        },
+        {
+          "id": "csc377.u01.t04",
+          "title": "E-Government Life Cycle"
+        },
+        {
+          "id": "csc377.u01.t05",
+          "title": "Online Service Delivery and Electronic Service Delivery"
+        },
+        {
+          "id": "csc377.u01.t06",
+          "title": "Evolution, Scope and Content of E-Governance"
+        },
+        {
+          "id": "csc377.u01.t07",
+          "title": "Present Global Trends of Growth in E-Governance"
+        }
+      ]
+    },
+    {
+      "id": "csc377.u02",
+      "number": 2,
+      "title": "Models of E-Governance",
+      "hours": 10,
+      "topics": [
+        {
+          "id": "csc377.u02.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc377.u02.t02",
+          "title": "Model of Digital Governance",
+          "subtopics": [
+            {
+              "id": "csc377.u02.t02.s01",
+              "title": "Broadcasting / Wider Dissemination Model"
+            },
+            {
+              "id": "csc377.u02.t02.s02",
+              "title": "Critical Flow Model"
+            },
+            {
+              "id": "csc377.u02.t02.s03",
+              "title": "Comparative Analysis Model"
+            },
+            {
+              "id": "csc377.u02.t02.s04",
+              "title": "Mobilization and Lobbying Model"
+            },
+            {
+              "id": "csc377.u02.t02.s05",
+              "title": "Interactive – Service Model / Government-to-Citizen-to-Government Model (G2C2G)"
+            }
+          ]
+        },
+        {
+          "id": "csc377.u02.t03",
+          "title": "Evolution in E-Governance and Maturity Models",
+          "subtopics": [
+            {
+              "id": "csc377.u02.t03.s01",
+              "title": "Five Maturity Levels"
+            },
+            {
+              "id": "csc377.u02.t03.s02",
+              "title": "Characteristics of Maturity Levels"
+            }
+          ]
+        },
+        {
+          "id": "csc377.u02.t04",
+          "title": "Towards Good Governance through E-Governance Models"
+        }
+      ]
+    },
+    {
+      "id": "csc377.u03",
+      "number": 3,
+      "title": "E-Government Infrastructure Development",
+      "hours": 10,
+      "topics": [
+        {
+          "id": "csc377.u03.t01",
+          "title": "Network Infrastructure"
+        },
+        {
+          "id": "csc377.u03.t02",
+          "title": "Computing Infrastructure"
+        },
+        {
+          "id": "csc377.u03.t03",
+          "title": "Data centers"
+        },
+        {
+          "id": "csc377.u03.t04",
+          "title": "E-Government Architecture"
+        },
+        {
+          "id": "csc377.u03.t05",
+          "title": "Interoperability Framework"
+        },
+        {
+          "id": "csc377.u03.t06",
+          "title": "Cloud Governance"
+        },
+        {
+          "id": "csc377.u03.t07",
+          "title": "E-readiness"
+        },
+        {
+          "id": "csc377.u03.t08",
+          "title": "Data System Infrastructure"
+        },
+        {
+          "id": "csc377.u03.t09",
+          "title": "Legal Infrastructural Preparedness"
+        },
+        {
+          "id": "csc377.u03.t10",
+          "title": "Institutional Infrastructural Preparedness"
+        },
+        {
+          "id": "csc377.u03.t11",
+          "title": "Human Infrastructural Preparedness"
+        },
+        {
+          "id": "csc377.u03.t12",
+          "title": "Technological Infrastructural Preparedness"
+        }
+      ]
+    },
+    {
+      "id": "csc377.u04",
+      "number": 4,
+      "title": "Security for e-Government",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc377.u04.t01",
+          "title": "Challenges and Approach of E-government Security"
+        },
+        {
+          "id": "csc377.u04.t02",
+          "title": "Security Management Model"
+        },
+        {
+          "id": "csc377.u04.t03",
+          "title": "E-Government Security Architecture"
+        },
+        {
+          "id": "csc377.u04.t04",
+          "title": "Security Standards"
+        }
+      ]
+    },
+    {
+      "id": "csc377.u05",
+      "number": 5,
+      "title": "Applications of Data Warehousing and Data Mining in Government",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc377.u05.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc377.u05.t02",
+          "title": "National Data Warehouses",
+          "subtopics": [
+            {
+              "id": "csc377.u05.t02.s01",
+              "title": "Census Data"
+            },
+            {
+              "id": "csc377.u05.t02.s02",
+              "title": "Prices of Essential Commodities"
+            }
+          ]
+        },
+        {
+          "id": "csc377.u05.t03",
+          "title": "Other Areas for Data Warehousing and Data Mining",
+          "subtopics": [
+            {
+              "id": "csc377.u05.t03.s01",
+              "title": "Agriculture"
+            },
+            {
+              "id": "csc377.u05.t03.s02",
+              "title": "Rural Development"
+            },
+            {
+              "id": "csc377.u05.t03.s03",
+              "title": "Health"
+            },
+            {
+              "id": "csc377.u05.t03.s04",
+              "title": "Planning"
+            },
+            {
+              "id": "csc377.u05.t03.s05",
+              "title": "Education"
+            },
+            {
+              "id": "csc377.u05.t03.s06",
+              "title": "Commerce and Trade"
+            },
+            {
+              "id": "csc377.u05.t03.s07",
+              "title": "Other Sectors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc377.u06",
+      "number": 6,
+      "title": "Case Studies",
+      "hours": 10,
+      "topics": [
+        {
+          "id": "csc377.u06.t01",
+          "title": "E-Government Initiatives in Nepal"
+        },
+        {
+          "id": "csc377.u06.t02",
+          "title": "Cyber Laws"
+        },
+        {
+          "id": "csc377.u06.t03",
+          "title": "Implementation in the Land Reform"
+        },
+        {
+          "id": "csc377.u06.t04",
+          "title": "Human Resource Management Software"
+        },
+        {
+          "id": "csc377.u06.t05",
+          "title": "NICNET"
+        },
+        {
+          "id": "csc377.u06.t06",
+          "title": "Collectorate"
+        },
+        {
+          "id": "csc377.u06.t07",
+          "title": "Computer-aided Administration of Registration Department (CARD)"
+        },
+        {
+          "id": "csc377.u06.t08",
+          "title": "Smart Nagarpalika"
+        },
+        {
+          "id": "csc377.u06.t09",
+          "title": "National Reservoir Level and Capacity Monitoring System"
+        },
+        {
+          "id": "csc377.u06.t10",
+          "title": "Computerization in Andra Pradesh"
+        },
+        {
+          "id": "csc377.u06.t11",
+          "title": "Ekal Seva Kendra"
+        },
+        {
+          "id": "csc377.u06.t12",
+          "title": "Sachivalaya Vahini"
+        },
+        {
+          "id": "csc377.u06.t13",
+          "title": "Bhoomi"
+        },
+        {
+          "id": "csc377.u06.t14",
+          "title": "IT in Judiciary"
+        },
+        {
+          "id": "csc377.u06.t15",
+          "title": "E-Khazana"
+        },
+        {
+          "id": "csc377.u06.t16",
+          "title": "DGFT"
+        },
+        {
+          "id": "csc377.u06.t17",
+          "title": "PRAJA"
+        },
+        {
+          "id": "csc377.u06.t18",
+          "title": "E-Seva"
+        },
+        {
+          "id": "csc377.u06.t19",
+          "title": "E-Panchyat"
+        },
+        {
+          "id": "csc377.u06.t20",
+          "title": "General Information Services of National Informatics Centre"
+        },
+        {
+          "id": "csc377.u06.t21",
+          "title": "E-Governance initiative in USA"
+        },
+        {
+          "id": "csc377.u06.t22",
+          "title": "E-Governance in China"
+        },
+        {
+          "id": "csc377.u06.t23",
+          "title": "E-Governance in Brazil and Sri Lanka"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}

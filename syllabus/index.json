@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "faculties": [
+    {
+      "id": "science-technology",
+      "name": "Institute of Science and Technology",
+      "shortName": "IOST",
+      "programs": [
+        {
+          "id": "bsc-csit",
+          "name": "BSc CSIT",
+          "semesters": [
+            {
+              "id": "bsc-csit-sem-6",
+              "number": 6,
+              "name": "Semester 6",
+              "path": "faculties/science-technology/programs/bsc-csit/semester-6/syllabus.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

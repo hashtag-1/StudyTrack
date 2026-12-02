@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "csc375",
+  "code": "CSC375",
+  "name": "Software Engineering",
+  "nature": "Theory + Lab",
+  "creditHours": 3,
+  "fullMarks": "60 + 20 + 20",
+  "passMarks": "24 + 8 + 8",
+  "courseDescription": "This course familiarizes students with different concepts of software engineering mainly focusing on software process models, agile development, requirements engineering, models, design, implementation, testing, evolution, and software project management.",
+  "courseObjectives": [
+    "The main objective of this course is to provide knowledge of different concepts of software engineering so that students will be able to develop high quality software using different software management skills."
+  ],
+  "labWork": "Students should prepare a project report along with software product using different concepts of software engineering. The project can be done in groups with at most four members in each group using any suitable database, programming, interfacing technologies, and project management concepts.",
+  "units": [
+    {
+      "id": "csc375.u01",
+      "number": 1,
+      "title": "Introduction",
+      "hours": 2,
+      "topics": [
+        {
+          "id": "csc375.u01.t01",
+          "title": "Software and its Types"
+        },
+        {
+          "id": "csc375.u01.t02",
+          "title": "Attributes of Good Software"
+        },
+        {
+          "id": "csc375.u01.t03",
+          "title": "Software Engineering and its Importance"
+        },
+        {
+          "id": "csc375.u01.t04",
+          "title": "Fundamental Software Engineering Activities"
+        },
+        {
+          "id": "csc375.u01.t05",
+          "title": "Difference between Software Engineering and Computer Science"
+        },
+        {
+          "id": "csc375.u01.t06",
+          "title": "Difference between Software Engineering and System Engineering"
+        },
+        {
+          "id": "csc375.u01.t07",
+          "title": "Challenges and Cost of Software Engineering"
+        },
+        {
+          "id": "csc375.u01.t08",
+          "title": "Professional Software Development"
+        },
+        {
+          "id": "csc375.u01.t09",
+          "title": "Software Engineering Diversity"
+        },
+        {
+          "id": "csc375.u01.t10",
+          "title": "Internet Software Engineering"
+        },
+        {
+          "id": "csc375.u01.t11",
+          "title": "Software Engineering Ethics"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u02",
+      "number": 2,
+      "title": "Software Processes",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc375.u02.t01",
+          "title": "Software Process"
+        },
+        {
+          "id": "csc375.u02.t02",
+          "title": "Software Process Models",
+          "subtopics": [
+            {
+              "id": "csc375.u02.t02.s01",
+              "title": "Waterfall Model"
+            },
+            {
+              "id": "csc375.u02.t02.s02",
+              "title": "Incremental Development"
+            },
+            {
+              "id": "csc375.u02.t02.s03",
+              "title": "Integration and Configuration"
+            }
+          ]
+        },
+        {
+          "id": "csc375.u02.t03",
+          "title": "Software Process Activities",
+          "subtopics": [
+            {
+              "id": "csc375.u02.t03.s01",
+              "title": "Software Specification"
+            },
+            {
+              "id": "csc375.u02.t03.s02",
+              "title": "Software Design and Implementation"
+            },
+            {
+              "id": "csc375.u02.t03.s03",
+              "title": "Software Validation"
+            },
+            {
+              "id": "csc375.u02.t03.s04",
+              "title": "Software Evolution"
+            }
+          ]
+        },
+        {
+          "id": "csc375.u02.t04",
+          "title": "Coping with Change",
+          "subtopics": [
+            {
+              "id": "csc375.u02.t04.s01",
+              "title": "Prototyping"
+            },
+            {
+              "id": "csc375.u02.t04.s02",
+              "title": "Incremental Delivery"
+            }
+          ]
+        },
+        {
+          "id": "csc375.u02.t05",
+          "title": "Process Improvement"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u03",
+      "number": 3,
+      "title": "Agile Software Development",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc375.u03.t01",
+          "title": "Agile Development"
+        },
+        {
+          "id": "csc375.u03.t02",
+          "title": "Plan-Driven vs. Agile Development"
+        },
+        {
+          "id": "csc375.u03.t03",
+          "title": "Agile Methods"
+        },
+        {
+          "id": "csc375.u03.t04",
+          "title": "Agile Development Techniques"
+        },
+        {
+          "id": "csc375.u03.t05",
+          "title": "Introduction to Agile Project Management"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u04",
+      "number": 4,
+      "title": "Requirements Engineering",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc375.u04.t01",
+          "title": "Concept of User and System Requirements"
+        },
+        {
+          "id": "csc375.u04.t02",
+          "title": "Functional and Non-Functional Requirements"
+        },
+        {
+          "id": "csc375.u04.t03",
+          "title": "Requirements Engineering Process"
+        },
+        {
+          "id": "csc375.u04.t04",
+          "title": "Requirements Elicitation"
+        },
+        {
+          "id": "csc375.u04.t05",
+          "title": "Requirements Specification"
+        },
+        {
+          "id": "csc375.u04.t06",
+          "title": "Requirements Validation"
+        },
+        {
+          "id": "csc375.u04.t07",
+          "title": "Requirements Change"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u05",
+      "number": 5,
+      "title": "System Modeling",
+      "hours": 6,
+      "topics": [
+        {
+          "id": "csc375.u05.t01",
+          "title": "Introduction to System Modeling"
+        },
+        {
+          "id": "csc375.u05.t02",
+          "title": "Context Models"
+        },
+        {
+          "id": "csc375.u05.t03",
+          "title": "Interaction Models"
+        },
+        {
+          "id": "csc375.u05.t04",
+          "title": "Structural Models"
+        },
+        {
+          "id": "csc375.u05.t05",
+          "title": "Behavioral Models"
+        },
+        {
+          "id": "csc375.u05.t06",
+          "title": "Model-Driven Architecture"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u06",
+      "number": 6,
+      "title": "Architectural Design",
+      "hours": 6,
+      "topics": [
+        {
+          "id": "csc375.u06.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc375.u06.t02",
+          "title": "Architectural Design Decisions"
+        },
+        {
+          "id": "csc375.u06.t03",
+          "title": "Architectural Views"
+        },
+        {
+          "id": "csc375.u06.t04",
+          "title": "Architectural Patterns"
+        },
+        {
+          "id": "csc375.u06.t05",
+          "title": "Application Architectures"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u07",
+      "number": 7,
+      "title": "Design and Implementation",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc375.u07.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc375.u07.t02",
+          "title": "Object-Oriented Design using UML"
+        },
+        {
+          "id": "csc375.u07.t03",
+          "title": "Design Patterns"
+        },
+        {
+          "id": "csc375.u07.t04",
+          "title": "Implementation Issues"
+        },
+        {
+          "id": "csc375.u07.t05",
+          "title": "Open-Source Development"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u08",
+      "number": 8,
+      "title": "Software Testing",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc375.u08.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc375.u08.t02",
+          "title": "Validation and Verification Testing"
+        },
+        {
+          "id": "csc375.u08.t03",
+          "title": "Software Inspection"
+        },
+        {
+          "id": "csc375.u08.t04",
+          "title": "Software Testing Process"
+        },
+        {
+          "id": "csc375.u08.t05",
+          "title": "Development Testing"
+        },
+        {
+          "id": "csc375.u08.t06",
+          "title": "Test-Driven Development"
+        },
+        {
+          "id": "csc375.u08.t07",
+          "title": "Release Testing"
+        },
+        {
+          "id": "csc375.u08.t08",
+          "title": "User Testing"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u09",
+      "number": 9,
+      "title": "Software Evolution",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc375.u09.t01",
+          "title": "Evolution Process"
+        },
+        {
+          "id": "csc375.u09.t02",
+          "title": "Legacy Systems"
+        },
+        {
+          "id": "csc375.u09.t03",
+          "title": "Software Maintenance"
+        }
+      ]
+    },
+    {
+      "id": "csc375.u10",
+      "number": 10,
+      "title": "Software Management",
+      "hours": 7,
+      "topics": [
+        {
+          "id": "csc375.u10.t01",
+          "title": "Software Project Management"
+        },
+        {
+          "id": "csc375.u10.t02",
+          "title": "Project Management Activities",
+          "subtopics": [
+            {
+              "id": "csc375.u10.t02.s01",
+              "title": "Project Planning"
+            },
+            {
+              "id": "csc375.u10.t02.s02",
+              "title": "Risk Management"
+            },
+            {
+              "id": "csc375.u10.t02.s03",
+              "title": "People Management"
+            },
+            {
+              "id": "csc375.u10.t02.s04",
+              "title": "Reporting and Proposal Writing"
+            }
+          ]
+        },
+        {
+          "id": "csc375.u10.t03",
+          "title": "Project Planning",
+          "subtopics": [
+            {
+              "id": "csc375.u10.t03.s01",
+              "title": "Software Pricing"
+            },
+            {
+              "id": "csc375.u10.t03.s02",
+              "title": "Plan-Driven Development"
+            },
+            {
+              "id": "csc375.u10.t03.s03",
+              "title": "Project Scheduling"
+            },
+            {
+              "id": "csc375.u10.t03.s04",
+              "title": "Estimation Techniques"
+            },
+            {
+              "id": "csc375.u10.t03.s05",
+              "title": "COCOMO Cost Modeling"
+            }
+          ]
+        },
+        {
+          "id": "csc375.u10.t04",
+          "title": "Introduction to Quality Management and Configuration Management"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}

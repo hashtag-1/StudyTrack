@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "bsc-csit-sem-6",
+  "facultyId": "science-technology",
+  "programId": "bsc-csit",
+  "number": 6,
+  "name": "Semester 6",
+  "curriculum": {
+    "name": "TU BSc CSIT Semester VI",
+    "version": "Not stated in the supplied source",
+    "verification": "needs-manual-verification",
+    "sources": [
+      {
+        "title": "User-supplied syllabus text (syllabus.txt)",
+        "reference": "Course codes CSC375-CSC381, Semester VI. Official TU/IOST/CDCSIT publication not independently checked."
+      }
+    ],
+    "notes": [
+      "Topic text was taken verbatim from the supplied file (see each subject's extractionNotes).",
+      "Confirm the curriculum version against the official TU/IOST/CDCSIT syllabus for your batch before relying on it."
+    ]
+  },
+  "subjects": [
+    { "id": "csc375", "file": "subjects/software-engineering.json", "category": "core" },
+    { "id": "csc376", "file": "subjects/compiler-design.json", "category": "core" },
+    { "id": "csc377", "file": "subjects/e-governance.json", "category": "core" },
+    { "id": "csc378", "file": "subjects/net-centric-computing.json", "category": "core" },
+    { "id": "csc379", "file": "subjects/technical-writing.json", "category": "core" },
+    { "id": "csc381", "file": "subjects/e-commerce.json", "category": "elective", "electiveGroup": "Elective II" }
+  ]
+}
