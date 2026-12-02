@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "id": "csc381",
+  "code": "CSC381",
+  "name": "E-Commerce",
+  "nature": "Theory + Lab",
+  "creditHours": 3,
+  "fullMarks": "60 + 20 + 20",
+  "passMarks": "24 + 8 + 8",
+  "courseDescription": "This course covers the fundamental concepts of E-commerce and E-business models, and components of E-commerce system.",
+  "courseObjectives": [
+    "The main objective of this course is to provide basic concepts of E-commerce, E-commerce Business Models, E-Payments, E-commerce Security, Digital Marketing, Search Engine Optimization, and Basics of Recommendation System."
+  ],
+  "labWork": "The laboratory work includes developing E-commerce applications. The students are highly encouraged to use server side and client side scripting for developing the applications with categories, shopping carts, payment gateways. Students can also use open source ecommerce CMS frameworks and configure them to simulate e-commerce systems. The laboratory work for e-comerce optimization includes SEO tools like Google Analytics, Facebook Analytics, Twitter Analytics etc. Students can also implement basic recommendation system in the ecommerce systems.",
+  "references": [
+    "Kenneth C. Laudon and Carol Guercio Traver, E-commerce Business Technology Society, Pearson",
+    "Electronic Transaction ACT of Nepal",
+    "SET Secure Electronic Transaction Specification Book 1: Business Description",
+    "Efraim Turban, Jon Outland, David King, Jae Kyu Lee, Ting-Peng Liang, Deborrah C. Turban, Electronic Commerce A Managerial and Social Networks P"
+  ],
+  "extractionNotes": [
+    "Line-break hyphens lost in text extraction were restored (e.g. M-Commerce, E-distributer, E-Panchyat). Other original spellings are preserved as written in the source.",
+    "Last reference title is truncated in the source."
+  ],
+  "units": [
+    {
+      "id": "csc381.u01",
+      "number": 1,
+      "title": "Introduction",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc381.u01.t01",
+          "title": "E-commerce"
+        },
+        {
+          "id": "csc381.u01.t02",
+          "title": "E-business"
+        },
+        {
+          "id": "csc381.u01.t03",
+          "title": "Features of E-commerce"
+        },
+        {
+          "id": "csc381.u01.t04",
+          "title": "Pure vs. Partial E-commerce"
+        },
+        {
+          "id": "csc381.u01.t05",
+          "title": "History of E-commerce"
+        },
+        {
+          "id": "csc381.u01.t06",
+          "title": "E-commerce Framework",
+          "subtopics": [
+            {
+              "id": "csc381.u01.t06.s01",
+              "title": "People"
+            },
+            {
+              "id": "csc381.u01.t06.s02",
+              "title": "Public Policy"
+            },
+            {
+              "id": "csc381.u01.t06.s03",
+              "title": "Marketing and Advertisement"
+            },
+            {
+              "id": "csc381.u01.t06.s04",
+              "title": "Support Services"
+            },
+            {
+              "id": "csc381.u01.t06.s05",
+              "title": "Business Partnerships"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u01.t07",
+          "title": "Types of E-commerce",
+          "subtopics": [
+            {
+              "id": "csc381.u01.t07.s01",
+              "title": "B2C"
+            },
+            {
+              "id": "csc381.u01.t07.s02",
+              "title": "B2B"
+            },
+            {
+              "id": "csc381.u01.t07.s03",
+              "title": "C2B"
+            },
+            {
+              "id": "csc381.u01.t07.s04",
+              "title": "C2C"
+            },
+            {
+              "id": "csc381.u01.t07.s05",
+              "title": "M-Commerce"
+            },
+            {
+              "id": "csc381.u01.t07.s06",
+              "title": "U-commerce"
+            },
+            {
+              "id": "csc381.u01.t07.s07",
+              "title": "Social-Ecommerce"
+            },
+            {
+              "id": "csc381.u01.t07.s08",
+              "title": "Local E-commerce"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u01.t08",
+          "title": "Challenges in E-commerce"
+        },
+        {
+          "id": "csc381.u01.t09",
+          "title": "Status of E-commerce in Nepal"
+        },
+        {
+          "id": "csc381.u01.t10",
+          "title": "Overview of Electronic Transaction Act of Nepal"
+        }
+      ]
+    },
+    {
+      "id": "csc381.u02",
+      "number": 2,
+      "title": "E-commerce Business Model",
+      "hours": 8,
+      "topics": [
+        {
+          "id": "csc381.u02.t01",
+          "title": "E-commerce Business Model"
+        },
+        {
+          "id": "csc381.u02.t02",
+          "title": "Elements of Business Model"
+        },
+        {
+          "id": "csc381.u02.t03",
+          "title": "Types of Revenue Models"
+        },
+        {
+          "id": "csc381.u02.t04",
+          "title": "B2C Business Models",
+          "subtopics": [
+            {
+              "id": "csc381.u02.t04.s01",
+              "title": "E-tailer"
+            },
+            {
+              "id": "csc381.u02.t04.s02",
+              "title": "Community Provider"
+            },
+            {
+              "id": "csc381.u02.t04.s03",
+              "title": "Content Provider"
+            },
+            {
+              "id": "csc381.u02.t04.s04",
+              "title": "Portal"
+            },
+            {
+              "id": "csc381.u02.t04.s05",
+              "title": "Transaction Broker"
+            },
+            {
+              "id": "csc381.u02.t04.s06",
+              "title": "Market Creator"
+            },
+            {
+              "id": "csc381.u02.t04.s07",
+              "title": "Service Provider"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u02.t05",
+          "title": "B2B Business Models",
+          "subtopics": [
+            {
+              "id": "csc381.u02.t05.s01",
+              "title": "Net Market Places (E-distributer, E-procurement, Exchanges, Industry Consortia)"
+            },
+            {
+              "id": "csc381.u02.t05.s02",
+              "title": "Private Industrial Networks (Single Firm, Industry Wide)"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u02.t06",
+          "title": "Electronic Data Interchange (EDI)"
+        },
+        {
+          "id": "csc381.u02.t07",
+          "title": "EDI Layered Architecture"
+        },
+        {
+          "id": "csc381.u02.t08",
+          "title": "EDI in E-commerce"
+        },
+        {
+          "id": "csc381.u02.t09",
+          "title": "E-commerce and Industry Value Chain"
+        },
+        {
+          "id": "csc381.u02.t10",
+          "title": "Firm Value Chain"
+        },
+        {
+          "id": "csc381.u02.t11",
+          "title": "Firm Value Web"
+        },
+        {
+          "id": "csc381.u02.t12",
+          "title": "Case Studies of Global and Local E-commerce Systems"
+        }
+      ]
+    },
+    {
+      "id": "csc381.u03",
+      "number": 3,
+      "title": "Electronic Payment System",
+      "hours": 9,
+      "topics": [
+        {
+          "id": "csc381.u03.t01",
+          "title": "E-payment System"
+        },
+        {
+          "id": "csc381.u03.t02",
+          "title": "Online Credit Card Transaction"
+        },
+        {
+          "id": "csc381.u03.t03",
+          "title": "Online Stored Value Payment System"
+        },
+        {
+          "id": "csc381.u03.t04",
+          "title": "Digital and Mobile Wallet"
+        },
+        {
+          "id": "csc381.u03.t05",
+          "title": "Smart Cards"
+        },
+        {
+          "id": "csc381.u03.t06",
+          "title": "Social/Mobile Peer-to-Peer Payment Systems"
+        },
+        {
+          "id": "csc381.u03.t07",
+          "title": "Digital Cash/e-cash"
+        },
+        {
+          "id": "csc381.u03.t08",
+          "title": "E-Checks"
+        },
+        {
+          "id": "csc381.u03.t09",
+          "title": "Virtual Currency"
+        },
+        {
+          "id": "csc381.u03.t10",
+          "title": "Electronic Billing Presentment and Payment (EBPP) System"
+        },
+        {
+          "id": "csc381.u03.t11",
+          "title": "Auctioning in E-commerce",
+          "subtopics": [
+            {
+              "id": "csc381.u03.t11.s01",
+              "title": "English"
+            },
+            {
+              "id": "csc381.u03.t11.s02",
+              "title": "Dutch"
+            },
+            {
+              "id": "csc381.u03.t11.s03",
+              "title": "Vickery"
+            },
+            {
+              "id": "csc381.u03.t11.s04",
+              "title": "Double"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u03.t12",
+          "title": "SET Protocol"
+        },
+        {
+          "id": "csc381.u03.t13",
+          "title": "Features of SET"
+        },
+        {
+          "id": "csc381.u03.t14",
+          "title": "Participants in SET"
+        },
+        {
+          "id": "csc381.u03.t15",
+          "title": "Card Holder Registration"
+        },
+        {
+          "id": "csc381.u03.t16",
+          "title": "Merchant Registration"
+        },
+        {
+          "id": "csc381.u03.t17",
+          "title": "Purchase Request"
+        },
+        {
+          "id": "csc381.u03.t18",
+          "title": "Dual Signature"
+        },
+        {
+          "id": "csc381.u03.t19",
+          "title": "Payment Authorization"
+        },
+        {
+          "id": "csc381.u03.t20",
+          "title": "Payment Capture"
+        },
+        {
+          "id": "csc381.u03.t21",
+          "title": "Status of E-Payment Systems in Nepal"
+        },
+        {
+          "id": "csc381.u03.t22",
+          "title": "Case Studies of Global and Local Payment Systems"
+        }
+      ]
+    },
+    {
+      "id": "csc381.u04",
+      "number": 4,
+      "title": "Building E-commerce System",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc381.u04.t01",
+          "title": "E-commerce Website/Software"
+        },
+        {
+          "id": "csc381.u04.t02",
+          "title": "Building Catalogs",
+          "subtopics": [
+            {
+              "id": "csc381.u04.t02.s01",
+              "title": "Static"
+            },
+            {
+              "id": "csc381.u04.t02.s02",
+              "title": "Dynamic"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u04.t03",
+          "title": "Building Shopping Cart"
+        },
+        {
+          "id": "csc381.u04.t04",
+          "title": "Transaction Processing"
+        },
+        {
+          "id": "csc381.u04.t05",
+          "title": "Development of E-commerce Website/Software",
+          "subtopics": [
+            {
+              "id": "csc381.u04.t05.s01",
+              "title": "Databases"
+            },
+            {
+              "id": "csc381.u04.t05.s02",
+              "title": "Application Programs"
+            },
+            {
+              "id": "csc381.u04.t05.s03",
+              "title": "Integration with ERP Systems"
+            },
+            {
+              "id": "csc381.u04.t05.s04",
+              "title": "Integration with Payment Gateways"
+            },
+            {
+              "id": "csc381.u04.t05.s05",
+              "title": "Using Open Source CMS for Development of E-commerce Applications"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc381.u05",
+      "number": 5,
+      "title": "Security in E-Commerce",
+      "hours": 7,
+      "topics": [
+        {
+          "id": "csc381.u05.t01",
+          "title": "E-commerce Security"
+        },
+        {
+          "id": "csc381.u05.t02",
+          "title": "Dimensions of E-commerce Security",
+          "subtopics": [
+            {
+              "id": "csc381.u05.t02.s01",
+              "title": "Confidentiality"
+            },
+            {
+              "id": "csc381.u05.t02.s02",
+              "title": "Integrity"
+            },
+            {
+              "id": "csc381.u05.t02.s03",
+              "title": "Availability"
+            },
+            {
+              "id": "csc381.u05.t02.s04",
+              "title": "Authenticity"
+            },
+            {
+              "id": "csc381.u05.t02.s05",
+              "title": "Nonrepudiation"
+            },
+            {
+              "id": "csc381.u05.t02.s06",
+              "title": "Privacy"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u05.t03",
+          "title": "Security Threats in E-commerce",
+          "subtopics": [
+            {
+              "id": "csc381.u05.t03.s01",
+              "title": "Vulnerabilities in E-commerce"
+            },
+            {
+              "id": "csc381.u05.t03.s02",
+              "title": "Malicious Code"
+            },
+            {
+              "id": "csc381.u05.t03.s03",
+              "title": "Adware"
+            },
+            {
+              "id": "csc381.u05.t03.s04",
+              "title": "Spyware"
+            },
+            {
+              "id": "csc381.u05.t03.s05",
+              "title": "Social Engineering"
+            },
+            {
+              "id": "csc381.u05.t03.s06",
+              "title": "Phishing"
+            },
+            {
+              "id": "csc381.u05.t03.s07",
+              "title": "Hacking"
+            },
+            {
+              "id": "csc381.u05.t03.s08",
+              "title": "Credit card fraud and Identity theft"
+            },
+            {
+              "id": "csc381.u05.t03.s09",
+              "title": "Spoofing and Pharming"
+            }
+          ]
+        },
+        {
+          "id": "csc381.u05.t04",
+          "title": "Client and Server Security"
+        },
+        {
+          "id": "csc381.u05.t05",
+          "title": "Data Transaction Security"
+        },
+        {
+          "id": "csc381.u05.t06",
+          "title": "Security Mechanisms",
+          "subtopics": [
+            {
+              "id": "csc381.u05.t06.s01",
+              "title": "Cryptography"
+            },
+            {
+              "id": "csc381.u05.t06.s02",
+              "title": "Hash Functions"
+            },
+            {
+              "id": "csc381.u05.t06.s03",
+              "title": "Digital Signatures"
+            },
+            {
+              "id": "csc381.u05.t06.s04",
+              "title": "Authentication"
+            },
+            {
+              "id": "csc381.u05.t06.s05",
+              "title": "Access Controls"
+            },
+            {
+              "id": "csc381.u05.t06.s06",
+              "title": "Intrusion Detection System"
+            },
+            {
+              "id": "csc381.u05.t06.s07",
+              "title": "Secured Socket Layer(SSL)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc381.u06",
+      "number": 6,
+      "title": "Digital Marketing",
+      "hours": 7,
+      "topics": [
+        {
+          "id": "csc381.u06.t01",
+          "title": "Digital Marketing"
+        },
+        {
+          "id": "csc381.u06.t02",
+          "title": "Online Advertisement"
+        },
+        {
+          "id": "csc381.u06.t03",
+          "title": "Ad Targeting"
+        },
+        {
+          "id": "csc381.u06.t04",
+          "title": "Search Engine Marketing"
+        },
+        {
+          "id": "csc381.u06.t05",
+          "title": "Keyword Advertising"
+        },
+        {
+          "id": "csc381.u06.t06",
+          "title": "Search Engine Optimization"
+        },
+        {
+          "id": "csc381.u06.t07",
+          "title": "Display Ad Marketing"
+        },
+        {
+          "id": "csc381.u06.t08",
+          "title": "Interstitial Ad"
+        },
+        {
+          "id": "csc381.u06.t09",
+          "title": "Video Ad"
+        },
+        {
+          "id": "csc381.u06.t10",
+          "title": "Advertising Exchanges"
+        },
+        {
+          "id": "csc381.u06.t11",
+          "title": "Programmatic Advertising"
+        },
+        {
+          "id": "csc381.u06.t12",
+          "title": "Real-Time Bidding"
+        },
+        {
+          "id": "csc381.u06.t13",
+          "title": "E-mail Marketing"
+        },
+        {
+          "id": "csc381.u06.t14",
+          "title": "Affiliate Marketing"
+        },
+        {
+          "id": "csc381.u06.t15",
+          "title": "Social Marketing"
+        },
+        {
+          "id": "csc381.u06.t16",
+          "title": "Mobile Marketing"
+        },
+        {
+          "id": "csc381.u06.t17",
+          "title": "Local Marketing"
+        },
+        {
+          "id": "csc381.u06.t18",
+          "title": "Online Marketing Metrics"
+        },
+        {
+          "id": "csc381.u06.t19",
+          "title": "Pricing Models for Online Advertisements"
+        },
+        {
+          "id": "csc381.u06.t20",
+          "title": "Case Studies",
+          "subtopics": [
+            {
+              "id": "csc381.u06.t20.s01",
+              "title": "Facebook Marketing Tools"
+            },
+            {
+              "id": "csc381.u06.t20.s02",
+              "title": "Twitter Marketing Tools"
+            },
+            {
+              "id": "csc381.u06.t20.s03",
+              "title": "Pinterest Marketing Tools"
+            },
+            {
+              "id": "csc381.u06.t20.s04",
+              "title": "Location Based Marketing Tools: Google AdSense"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc381.u07",
+      "number": 7,
+      "title": "Optimizing E-commerce Systems",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc381.u07.t01",
+          "title": "Search Engine Optimization"
+        },
+        {
+          "id": "csc381.u07.t02",
+          "title": "Working mechinaism of Search Engines"
+        },
+        {
+          "id": "csc381.u07.t03",
+          "title": "On Page SEO"
+        },
+        {
+          "id": "csc381.u07.t04",
+          "title": "Off Page SEO"
+        },
+        {
+          "id": "csc381.u07.t05",
+          "title": "Page Ranks"
+        },
+        {
+          "id": "csc381.u07.t06",
+          "title": "Using Google Aanalytics"
+        },
+        {
+          "id": "csc381.u07.t07",
+          "title": "Social Media Analytics"
+        },
+        {
+          "id": "csc381.u07.t08",
+          "title": "Recommendation Systems",
+          "subtopics": [
+            {
+              "id": "csc381.u07.t08.s01",
+              "title": "Collaborative"
+            },
+            {
+              "id": "csc381.u07.t08.s02",
+              "title": "Content Based"
+            },
+            {
+              "id": "csc381.u07.t08.s03",
+              "title": "Use of Recommendation Systems in E-commerce"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}

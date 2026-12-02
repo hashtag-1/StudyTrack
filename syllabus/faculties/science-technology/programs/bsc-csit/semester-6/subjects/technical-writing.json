@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "id": "csc379",
+  "code": "CSC379",
+  "name": "Technical Writing",
+  "nature": "Theory",
+  "creditHours": 3,
+  "fullMarks": "60 + 40",
+  "passMarks": "24 + 16",
+  "courseDescription": "This course is designed for students to enhance their skills for workplace writing. It helps them in the process of ‘listening, researching, planning, composing, revising, and editing’ documents for use in business, science, hi-tech, and other practical fields. Technical Writing for Success provides students with practical approach to producing their own proposal content, manual instructions, informative briefs, news releases, and other pragmatic documents. Abundant in sample documents, critical thinking questions, and insightful writing advice on style and voice, this textbook prepares students for successful technical writing.",
+  "courseObjectives": [
+    "Enable students to identify the importance and characteristics of technical writing and produce some quality technical pieces of workplace writing."
+  ],
+  "extractionNotes": [
+    "Source note (not a topic): 'Inside Track (Ask students to go through the ideas discussed in this section as they make much sense to writing. Explain if necessary.)'"
+  ],
+  "units": [
+    {
+      "id": "csc379.u01",
+      "number": 1,
+      "title": "What Is Technical Writing",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc379.u01.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u01.t02",
+          "title": "You Are a Technical Writer!"
+        },
+        {
+          "id": "csc379.u01.t03",
+          "title": "Characteristics of a Technical Writing"
+        },
+        {
+          "id": "csc379.u01.t04",
+          "title": "How Technical Writing Compares to Other Writing"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u02",
+      "number": 2,
+      "title": "Audience and Purpose",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc379.u02.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u02.t02",
+          "title": "Meeting the Audience’s Needs"
+        },
+        {
+          "id": "csc379.u02.t03",
+          "title": "Planning Your Document’s Purpose, Scope, and Medium"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u03",
+      "number": 3,
+      "title": "Writing Process",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc379.u03.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u03.t02",
+          "title": "A Process for Technical Writing"
+        },
+        {
+          "id": "csc379.u03.t03",
+          "title": "Planning"
+        },
+        {
+          "id": "csc379.u03.t04",
+          "title": "Drafting and Revising"
+        },
+        {
+          "id": "csc379.u03.t05",
+          "title": "Copyediting and Publishing"
+        },
+        {
+          "id": "csc379.u03.t06",
+          "title": "Writing Collaboratively"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u04",
+      "number": 4,
+      "title": "Brief Correspondence",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc379.u04.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u04.t02",
+          "title": "Introduction to Text Messages"
+        },
+        {
+          "id": "csc379.u04.t03",
+          "title": "E-mails"
+        },
+        {
+          "id": "csc379.u04.t04",
+          "title": "Memos, and Letters"
+        },
+        {
+          "id": "csc379.u04.t05",
+          "title": "Audience"
+        },
+        {
+          "id": "csc379.u04.t06",
+          "title": "Prewriting"
+        },
+        {
+          "id": "csc379.u04.t07",
+          "title": "Formatting"
+        },
+        {
+          "id": "csc379.u04.t08",
+          "title": "Composing the Message"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u05",
+      "number": 5,
+      "title": "Document Design and Graphics",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc379.u05.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u05.t02",
+          "title": "Designing the Document"
+        },
+        {
+          "id": "csc379.u05.t03",
+          "title": "Who Reads Graphics?"
+        },
+        {
+          "id": "csc379.u05.t04",
+          "title": "Designing Graphics"
+        },
+        {
+          "id": "csc379.u05.t05",
+          "title": "Constructing Graphics"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u06",
+      "number": 6,
+      "title": "Writing for the Web",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc379.u06.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u06.t02",
+          "title": "Getting Started on Web Pages"
+        },
+        {
+          "id": "csc379.u06.t03",
+          "title": "Organizing and Designing Web Pages"
+        },
+        {
+          "id": "csc379.u06.t04",
+          "title": "Writing Text for the Web"
+        },
+        {
+          "id": "csc379.u06.t05",
+          "title": "Special Web Pages"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u07",
+      "number": 7,
+      "title": "Information Reports",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc379.u07.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u07.t02",
+          "title": "Getting Started on Informative Reports"
+        },
+        {
+          "id": "csc379.u07.t03",
+          "title": "Summary and Abstract"
+        },
+        {
+          "id": "csc379.u07.t04",
+          "title": "Mechanism and Description"
+        },
+        {
+          "id": "csc379.u07.t05",
+          "title": "Periodic Reports"
+        },
+        {
+          "id": "csc379.u07.t06",
+          "title": "Progress Reports"
+        },
+        {
+          "id": "csc379.u07.t07",
+          "title": "News Releases"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u08",
+      "number": 8,
+      "title": "Employment Communication",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc379.u08.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u08.t02",
+          "title": "Getting Started on Employment Communication"
+        },
+        {
+          "id": "csc379.u08.t03",
+          "title": "Formatting and Organizing Resumes"
+        },
+        {
+          "id": "csc379.u08.t04",
+          "title": "Types of Resumes"
+        },
+        {
+          "id": "csc379.u08.t05",
+          "title": "Composing Resumes"
+        },
+        {
+          "id": "csc379.u08.t06",
+          "title": "Composing Employment Letters"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u09",
+      "number": 9,
+      "title": "Presentations",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc379.u09.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u09.t02",
+          "title": "Getting Started on Presentations"
+        },
+        {
+          "id": "csc379.u09.t03",
+          "title": "Planning"
+        },
+        {
+          "id": "csc379.u09.t04",
+          "title": "Organizing and Composing"
+        },
+        {
+          "id": "csc379.u09.t05",
+          "title": "Preparing"
+        },
+        {
+          "id": "csc379.u09.t06",
+          "title": "Rehearsing"
+        },
+        {
+          "id": "csc379.u09.t07",
+          "title": "Presenting"
+        },
+        {
+          "id": "csc379.u09.t08",
+          "title": "Organizing a Group Presentation"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u10",
+      "number": 10,
+      "title": "Recommendation Reports",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc379.u10.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u10.t02",
+          "title": "What Is a Recommendation Report?"
+        },
+        {
+          "id": "csc379.u10.t03",
+          "title": "Starting a Recommendation Report"
+        },
+        {
+          "id": "csc379.u10.t04",
+          "title": "Formatting and Organizing Recommendation Reports"
+        },
+        {
+          "id": "csc379.u10.t05",
+          "title": "Composing Recommendation Reports"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u11",
+      "number": 11,
+      "title": "Proposals",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc379.u11.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u11.t02",
+          "title": "What Is a Proposal?"
+        },
+        {
+          "id": "csc379.u11.t03",
+          "title": "Getting Started on Proposal"
+        },
+        {
+          "id": "csc379.u11.t04",
+          "title": "Composing Informal Proposals"
+        },
+        {
+          "id": "csc379.u11.t05",
+          "title": "Composing Formal Proposals"
+        }
+      ]
+    },
+    {
+      "id": "csc379.u12",
+      "number": 12,
+      "title": "Ethics in the Workplace",
+      "hours": 2,
+      "topics": [
+        {
+          "id": "csc379.u12.t01",
+          "title": "Introduction"
+        },
+        {
+          "id": "csc379.u12.t02",
+          "title": "What Is Ethics?"
+        },
+        {
+          "id": "csc379.u12.t03",
+          "title": "Creating a Culture of Ethics"
+        },
+        {
+          "id": "csc379.u12.t04",
+          "title": "What Do you When Faces with an Ethical Dilemma?"
+        },
+        {
+          "id": "csc379.u12.t05",
+          "title": "Why Is It So Difficult to Behave Ethically?"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}

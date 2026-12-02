@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "id": "csc378",
+  "code": "CSC378",
+  "name": "NET Centric Computing",
+  "nature": "Theory + Lab",
+  "creditHours": 3,
+  "fullMarks": "60 + 20 + 20",
+  "passMarks": "24 + 8 + 8",
+  "courseDescription": "The course covers the concepts of cross-platform web application development using the ASP.NET Core MVC framework using C# programming Language.",
+  "courseObjectives": [
+    "The objective of this course is to understand the theoretical foundation as well as its practical aspects of ASP.NET Core web application framework and C# language features."
+  ],
+  "extractionNotes": [
+    "Line-break hyphens lost in text extraction were restored (e.g. M-Commerce, E-distributer, E-Panchyat). Other original spellings are preserved as written in the source."
+  ],
+  "units": [
+    {
+      "id": "csc378.u01",
+      "number": 1,
+      "title": "Language Preliminaries",
+      "hours": 8,
+      "topics": [
+        {
+          "id": "csc378.u01.t01",
+          "title": "Introduction to .Net framework"
+        },
+        {
+          "id": "csc378.u01.t02",
+          "title": "Compilation and execution of .Net applications"
+        },
+        {
+          "id": "csc378.u01.t03",
+          "title": "Basic Languages constructs"
+        },
+        {
+          "id": "csc378.u01.t04",
+          "title": "Constructor"
+        },
+        {
+          "id": "csc378.u01.t05",
+          "title": "Properties"
+        },
+        {
+          "id": "csc378.u01.t06",
+          "title": "Arrays and String"
+        },
+        {
+          "id": "csc378.u01.t07",
+          "title": "Indexers"
+        },
+        {
+          "id": "csc378.u01.t08",
+          "title": "Inheritance"
+        },
+        {
+          "id": "csc378.u01.t09",
+          "title": "use of “base” keyword"
+        },
+        {
+          "id": "csc378.u01.t10",
+          "title": "Method hiding and overriding"
+        },
+        {
+          "id": "csc378.u01.t11",
+          "title": "applying polymorphism in code extensibility"
+        },
+        {
+          "id": "csc378.u01.t12",
+          "title": "structs and enums"
+        },
+        {
+          "id": "csc378.u01.t13",
+          "title": "abstract class sealed class"
+        },
+        {
+          "id": "csc378.u01.t14",
+          "title": "interface"
+        },
+        {
+          "id": "csc378.u01.t15",
+          "title": "Delegate and Events"
+        },
+        {
+          "id": "csc378.u01.t16",
+          "title": "Partial class"
+        },
+        {
+          "id": "csc378.u01.t17",
+          "title": "Collections"
+        },
+        {
+          "id": "csc378.u01.t18",
+          "title": "Generics"
+        },
+        {
+          "id": "csc378.u01.t19",
+          "title": "File IO"
+        },
+        {
+          "id": "csc378.u01.t20",
+          "title": "LINQ (Language Integrated Query) Fundamentals: Lambda Expressions"
+        },
+        {
+          "id": "csc378.u01.t21",
+          "title": "Try statements and Exceptions"
+        },
+        {
+          "id": "csc378.u01.t22",
+          "title": "Attributes",
+          "subtopics": [
+            {
+              "id": "csc378.u01.t22.s01",
+              "title": "Attribute Classes"
+            },
+            {
+              "id": "csc378.u01.t22.s02",
+              "title": "Named and Positional Attribute Parameters"
+            },
+            {
+              "id": "csc378.u01.t22.s03",
+              "title": "Attribute Targets"
+            },
+            {
+              "id": "csc378.u01.t22.s04",
+              "title": "Specifying Multiple Attributes"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u01.t23",
+          "title": "Asynchronous Programming",
+          "subtopics": [
+            {
+              "id": "csc378.u01.t23.s01",
+              "title": "Principle of Asynchrony"
+            },
+            {
+              "id": "csc378.u01.t23.s02",
+              "title": "Async/Await patterns in C#"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc378.u02",
+      "number": 2,
+      "title": "Introduction to ASP.NET",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc378.u02.t01",
+          "title": ".NET and ASP.NET frameworks",
+          "subtopics": [
+            {
+              "id": "csc378.u02.t01.s01",
+              "title": ".NET"
+            },
+            {
+              "id": "csc378.u02.t01.s02",
+              "title": ".NET Core"
+            },
+            {
+              "id": "csc378.u02.t01.s03",
+              "title": "Mono"
+            },
+            {
+              "id": "csc378.u02.t01.s04",
+              "title": "ASP.NET Web Forms"
+            },
+            {
+              "id": "csc378.u02.t01.s05",
+              "title": "ASP.NET MVC"
+            },
+            {
+              "id": "csc378.u02.t01.s06",
+              "title": "ASP.NET Web API"
+            },
+            {
+              "id": "csc378.u02.t01.s07",
+              "title": "ASP.NET Core"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u02.t02",
+          "title": ".NET Architecture and Design Principles"
+        },
+        {
+          "id": "csc378.u02.t03",
+          "title": "Compilation and Execution of .NET applications",
+          "subtopics": [
+            {
+              "id": "csc378.u02.t03.s01",
+              "title": "CLI"
+            },
+            {
+              "id": "csc378.u02.t03.s02",
+              "title": "MSIL and CLR"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u02.t04",
+          "title": ".NET Core in detail"
+        },
+        {
+          "id": "csc378.u02.t05",
+          "title": ".NET CLI: build, run, test and deploy .NET Core Applications"
+        }
+      ]
+    },
+    {
+      "id": "csc378.u03",
+      "number": 3,
+      "title": "HTTP and ASP.NET Core",
+      "hours": 3,
+      "topics": [
+        {
+          "id": "csc378.u03.t01",
+          "title": "HTTP"
+        },
+        {
+          "id": "csc378.u03.t02",
+          "title": "Request and Response Message Format"
+        },
+        {
+          "id": "csc378.u03.t03",
+          "title": "Common web application architectures"
+        },
+        {
+          "id": "csc378.u03.t04",
+          "title": "MVC Pattern"
+        },
+        {
+          "id": "csc378.u03.t05",
+          "title": "ASP.NET Core Architecture Overview, Projects, and Conventions"
+        },
+        {
+          "id": "csc378.u03.t06",
+          "title": "ASP.NET and ASP.NET MVC"
+        }
+      ]
+    },
+    {
+      "id": "csc378.u04",
+      "number": 4,
+      "title": "Creating ASP.NET core MVC applications",
+      "hours": 10,
+      "topics": [
+        {
+          "id": "csc378.u04.t01",
+          "title": "Setting up the Environment"
+        },
+        {
+          "id": "csc378.u04.t02",
+          "title": "Controllers and Actions",
+          "subtopics": [
+            {
+              "id": "csc378.u04.t02.s01",
+              "title": "Create Controllers"
+            },
+            {
+              "id": "csc378.u04.t02.s02",
+              "title": "Create Actions and Action Results Types"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u04.t03",
+          "title": "Rendering HTML with Views",
+          "subtopics": [
+            {
+              "id": "csc378.u04.t03.s01",
+              "title": "Razor Syntax"
+            },
+            {
+              "id": "csc378.u04.t03.s02",
+              "title": "Understanding Tag Helpers"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u04.t04",
+          "title": "Models: Binding and Validations"
+        },
+        {
+          "id": "csc378.u04.t05",
+          "title": "URL Routing and features"
+        },
+        {
+          "id": "csc378.u04.t06",
+          "title": "Web API Applications",
+          "subtopics": [
+            {
+              "id": "csc378.u04.t06.s01",
+              "title": "API Controllers"
+            },
+            {
+              "id": "csc378.u04.t06.s02",
+              "title": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u04.t07",
+          "title": "Dependency Injection and IOC containers"
+        }
+      ]
+    },
+    {
+      "id": "csc378.u05",
+      "number": 5,
+      "title": "Working with Database",
+      "hours": 6,
+      "topics": [
+        {
+          "id": "csc378.u05.t01",
+          "title": "ADO.NET basics",
+          "subtopics": [
+            {
+              "id": "csc378.u05.t01.s01",
+              "title": "Connection, Command, Reader and Adapter classes"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u05.t02",
+          "title": "Entity Framework (EF) Core"
+        },
+        {
+          "id": "csc378.u05.t03",
+          "title": "Object-Relational Mapper (ORM)"
+        },
+        {
+          "id": "csc378.u05.t04",
+          "title": "Adding EF Core to an application",
+          "subtopics": [
+            {
+              "id": "csc378.u05.t04.s01",
+              "title": "Choosing database provider"
+            },
+            {
+              "id": "csc378.u05.t04.s02",
+              "title": "data models and data context"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u05.t05",
+          "title": "Querying and Saving data to database",
+          "subtopics": [
+            {
+              "id": "csc378.u05.t05.s01",
+              "title": "Create, read, update and delete records"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc378.u06",
+      "number": 6,
+      "title": "State Management on ASP.NET Core Application",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc378.u06.t01",
+          "title": "State Management on stateless HTTP"
+        },
+        {
+          "id": "csc378.u06.t02",
+          "title": "Server-side strategies",
+          "subtopics": [
+            {
+              "id": "csc378.u06.t02.s01",
+              "title": "Session State"
+            },
+            {
+              "id": "csc378.u06.t02.s02",
+              "title": "TempData"
+            },
+            {
+              "id": "csc378.u06.t02.s03",
+              "title": "Using HttpContext"
+            },
+            {
+              "id": "csc378.u06.t02.s04",
+              "title": "Cache"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u06.t03",
+          "title": "Client-side strategies",
+          "subtopics": [
+            {
+              "id": "csc378.u06.t03.s01",
+              "title": "Cookies"
+            },
+            {
+              "id": "csc378.u06.t03.s02",
+              "title": "Query Strings"
+            },
+            {
+              "id": "csc378.u06.t03.s03",
+              "title": "Hidden Fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc378.u07",
+      "number": 7,
+      "title": "Client-side Development in ASP.NET Core",
+      "hours": 4,
+      "topics": [
+        {
+          "id": "csc378.u07.t01",
+          "title": "Common client-side web technologies"
+        },
+        {
+          "id": "csc378.u07.t02",
+          "title": "JQuery"
+        },
+        {
+          "id": "csc378.u07.t03",
+          "title": "Forms and Validation"
+        },
+        {
+          "id": "csc378.u07.t04",
+          "title": "Single Page Application (SPA) Frameworks",
+          "subtopics": [
+            {
+              "id": "csc378.u07.t04.s01",
+              "title": "Angular"
+            },
+            {
+              "id": "csc378.u07.t04.s02",
+              "title": "React"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc378.u08",
+      "number": 8,
+      "title": "Securing in ASP.NET Core Application",
+      "hours": 5,
+      "topics": [
+        {
+          "id": "csc378.u08.t01",
+          "title": "Authentication",
+          "subtopics": [
+            {
+              "id": "csc378.u08.t01.s01",
+              "title": "ASP.NET Core Identity"
+            },
+            {
+              "id": "csc378.u08.t01.s02",
+              "title": "Adding authentication to apps and identity service configurations"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u08.t02",
+          "title": "Authorization",
+          "subtopics": [
+            {
+              "id": "csc378.u08.t02.s01",
+              "title": "Roles, Claims and Policies"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u08.t03",
+          "title": "Securing Controllers and Action Methods"
+        },
+        {
+          "id": "csc378.u08.t04",
+          "title": "Common Vulnerabilities",
+          "subtopics": [
+            {
+              "id": "csc378.u08.t04.s01",
+              "title": "Cross-site Scripting attacks"
+            },
+            {
+              "id": "csc378.u08.t04.s02",
+              "title": "SQL Injection attacks"
+            },
+            {
+              "id": "csc378.u08.t04.s03",
+              "title": "Cross-site Request Forgery (CSRF)"
+            },
+            {
+              "id": "csc378.u08.t04.s04",
+              "title": "Open Redirect Attacks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csc378.u09",
+      "number": 9,
+      "title": "Hosting and Deploying ASP.NET Core Application",
+      "hours": 2,
+      "topics": [
+        {
+          "id": "csc378.u09.t01",
+          "title": "App Servers and Hosting models",
+          "subtopics": [
+            {
+              "id": "csc378.u09.t01.s01",
+              "title": "IIS"
+            },
+            {
+              "id": "csc378.u09.t01.s02",
+              "title": "Nginx"
+            },
+            {
+              "id": "csc378.u09.t01.s03",
+              "title": "Apache"
+            },
+            {
+              "id": "csc378.u09.t01.s04",
+              "title": "ASP.NET Core Module"
+            },
+            {
+              "id": "csc378.u09.t01.s05",
+              "title": "Kestrel"
+            }
+          ]
+        },
+        {
+          "id": "csc378.u09.t02",
+          "title": "Docker and Containerization"
+        },
+        {
+          "id": "csc378.u09.t03",
+          "title": "Publish to Azure cloud"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "User-supplied TU BSc CSIT Semester VI syllabus (syllabus.txt)",
+    "reference": "Uploaded by the student; not independently verified against the official TU/IOST publication."
+  }
+}
