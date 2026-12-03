@@ -6,8 +6,9 @@ export interface BackupFile {
   format: typeof BACKUP_FORMAT; version: number; exportedAt: string
   progress: ProgressRow[]; revisionHistory: HistoryRow[]; planItems: PlanItemRow[]
   settings: (Pick<SettingsRow, 'theme' | 'stage_colors' | 'revision_intervals'> & { updated_at?: string }) | null
+}
+
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-const str = (v: unknown) => typeof v === 'string' && v.length > 0
 const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const dateRe = /^\d{4}-\d{2}-\d{2}$/
 const iso = (v: unknown) => typeof v === 'string' && !Number.isNaN(Date.parse(v))
