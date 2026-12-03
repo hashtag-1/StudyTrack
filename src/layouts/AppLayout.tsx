@@ -1,10 +1,7 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { BarChart3, BookOpen, CalendarCheck, LayoutDashboard, RotateCcw, Search, Settings, Timer } from 'lucide-react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { BarChart3, BookOpen, CalendarCheck, LayoutDashboard, RotateCcw, Settings } from 'lucide-react'
 import { SaveIndicator, Toasts } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { useTimer } from '../context/TimerContext'
-import { clock } from '../lib/dates'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -14,25 +11,6 @@ const NAV = [
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
-
-function GlobalSearch() {
-  const nav = useNavigate()
-  const loc = useLocation()
-  const [q, setQ] = useState('')
-  useEffect(() => { if (!loc.pathname.startsWith('/subjects')) setQ('') }, [loc.pathname])
-  return (
-    <form className="relative w-full max-w-xs" role="search" onSubmit={(e) => { e.preventDefault(); nav(`/subjects?q=${encodeURIComponent(q.trim())}`) }}>
-      <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 muted" />
-      <input className="input h-8 pl-8" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search syllabus" aria-label="Search the whole syllabus" />
-    </form>
-  )
-}
-
-function TimerChip() {
-  const { status, elapsedSeconds } = useTimer()
-  if (status === 'idle') return null
-  return <NavLink to="/planner" className="flex items-center gap-1.5 rounded-full border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-medium tabular-nums text-blue-800 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-200"><Timer className="h-3.5 w-3.5" />{clock(elapsedSeconds)}{status === 'paused' ? ' · paused' : ''}</NavLink>
-}
 
 export default function AppLayout() {
   const { user } = useAuth()
@@ -51,8 +29,7 @@ export default function AppLayout() {
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-neutral-200 bg-white/90 px-4 py-2 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/90">
-          <GlobalSearch />
-          <div className="ml-auto flex items-center gap-3"><TimerChip /><SaveIndicator /></div>
+          <div className="ml-auto flex items-center gap-3"><SaveIndicator /></div>
         </header>
         <main className="mx-auto max-w-5xl px-4 pb-24 pt-5 md:pb-10"><Outlet /></main>
       </div>

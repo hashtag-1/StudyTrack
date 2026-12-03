@@ -1,16 +1,30 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Collapsible, Empty, PageHeader, Tabs } from '../components/ui'
 import { PlanItemRow } from '../components/PlanItemRow'
 import { SubtopicRow } from '../components/SubtopicRow'
-import { TimerCard } from '../components/TimerCard'
-import { useApp } from '../context/AppContext'
 import { useStudy } from '../context/StudyContext'
 import { useToday } from '../hooks/useToday'
 import { addDays, formatDate } from '../lib/dates'
 import { unitLabel } from '../types/syllabus'
 
-type Tab = 'today' | 'plan' | 'history'
+type Tab = 'today' | 'plan'
+
+/** Checkbox for a whole topic: selects/clears all of its (not yet planned) subtopics at once. */
+function TopicSelect({ title, ids, picked, onToggle }: { title: string; ids: string[]; picked: Set<string>; onToggle: (ids: string[], on: boolean) => void }) {
+  const ref = useRef<HTMLInputElement>(null)
+  const chosen = ids.filter((id) => picked.has(id)).length
+  const all = ids.length > 0 && chosen === ids.length
+  useEffect(() => { if (ref.current) ref.current.indeterminate = chosen > 0 && !all }, [chosen, all])
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 bg-neutral-50 px-3 py-1.5 text-xs font-semibold dark:bg-neutral-800/40">
+      <input ref={ref} type="checkbox" className="h-4 w-4 shrink-0 accent-blue-600" checked={all} disabled={ids.length === 0}
+        onChange={(e) => onToggle(ids, e.target.checked)} aria-label={`Select topic ${title}`} />
+      <span className="min-w-0 flex-1">{title}</span>
+      <span className="font-normal muted">{ids.length === 0 ? 'All planned' : `${ids.length} subtopics`}</span>
+    </label>
+  )
+}
 
 export default function Planner() {
   const { semester } = useApp()
@@ -28,15 +42,11 @@ export default function Planner() {
   const earlier = planItems.filter((i) => i.plan_date < today && (i.status === 'planned' || i.status === 'not_completed'))
   const forDate = planItems.filter((i) => i.plan_date === planDate)
   const plannedIds = useMemo(() => new Set(forDate.map((i) => i.subtopic_id)), [forDate])
-  const history = useMemo(() => {
-    const m = new Map<string, typeof planItems>()
-    for (const i of planItems) if (i.plan_date <= today) m.set(i.plan_date, [...(m.get(i.plan_date) ?? []), i])
-    return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0]))
-  }, [planItems, today])
   if (!semester) return null
   const subject = semester.subjectById.get(subjectId)
 
-  const toggle = (id: string, on: boolean) => setPicked((p) => { const n = new Set(p); if (on) n.add(id); else n.delete(id); return n })
+  const toggleMany = (ids: string[], on: boolean) => setPicked((p) => { const n = new Set(p); for (const id of ids) { if (on) n.add(id); else n.delete(id) } return n })
+  const toggle = (id: string, on: boolean) => toggleMany([id], on)
   const add = async () => {
     setAdding(true)
     const subs = [...picked].map((id) => semester.byId.get(id)).filter((x): x is NonNullable<typeof x> => !!x)
@@ -46,7 +56,6 @@ export default function Planner() {
   return (
     <>
       <PageHeader title="Study Planner" sub="Plan what to study. Independent of revision scheduling." />
-      <TimerCard />
       <Tabs value={tab} onChange={setTab} items={[{ id: 'today', label: 'Today’s list', count: todays.length }, { id: 'plan', label: 'Plan ahead' }, { id: 'history', label: 'History' }]} />
 
       {tab === 'today' && (
@@ -79,7 +88,8 @@ export default function Planner() {
                   <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
                     {u.topics.map((t) => (
                       <div key={t.id}>
-                        {!(t.subtopics.length === 1 && t.subtopics[0].implicit) && <div className="bg-neutral-50 px-3 py-1.5 text-xs font-semibold dark:bg-neutral-800/40">{t.title}</div>}
+                        {!(t.subtopics.length === 1 && t.subtopics[0].implicit) && (
+                          <TopicSelect title={t.title} ids={t.subtopics.filter((s) => !plannedIds.has(s.id)).map((s) => s.id)} picked={picked} onToggle={toggleMany} />)}
                         {t.subtopics.map((s) => <SubtopicRow key={s.id} sub={s} hideControls select={{ checked: picked.has(s.id) || plannedIds.has(s.id), disabled: plannedIds.has(s.id), onChange: (v) => toggle(s.id, v), note: plannedIds.has(s.id) ? 'Already in plan' : undefined }} />)}
                       </div>
                     ))}
@@ -100,17 +110,6 @@ export default function Planner() {
               {forDate.length ? <div className="divide-y divide-neutral-200 dark:divide-neutral-800">{forDate.map((i) => <PlanItemRow key={i.id} item={i} today={today} mode="plan" />)}</div> : <Empty>No topics planned for this date yet.</Empty>}
             </div>
           </aside>
-        </div>
-      )}
-
-      {tab === 'history' && (
-        <div className="space-y-2">
-          {history.length === 0 && <Empty>No past plans yet.</Empty>}
-          {history.map(([d, items]) => (
-            <Collapsible key={d} title={formatDate(d)} right={<span className="text-xs muted">{items.filter((i) => i.status === 'studied').length}/{items.length} studied</span>}>
-              <div className="divide-y divide-neutral-200 dark:divide-neutral-800">{items.map((i) => <PlanItemRow key={i.id} item={i} today={today} mode="history" />)}</div>
-            </Collapsible>
-          ))}
         </div>
       )}
     </>

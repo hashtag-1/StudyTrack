@@ -34,7 +34,7 @@
             },
             {
               "id": "csc376.u01.t01.s02",
-              "title": "different sub-phases within analysis and synthesis phases"
+              "title": "Different sub-phases within analysis and synthesis phases"
             }
           ]
         },
@@ -44,27 +44,27 @@
           "subtopics": [
             {
               "id": "csc376.u01.t02.s01",
-              "title": "interpreter"
+              "title": "Interpreter"
             },
             {
               "id": "csc376.u01.t02.s02",
-              "title": "simple One-Pass Compiler"
+              "title": "Simple One-Pass Compiler"
             },
             {
               "id": "csc376.u01.t02.s03",
-              "title": "preprocessor"
+              "title": "Preprocessor"
             },
             {
               "id": "csc376.u01.t02.s04",
-              "title": "macros"
+              "title": "Macros"
             },
             {
               "id": "csc376.u01.t02.s05",
-              "title": "symbol table"
+              "title": "Symbol table"
             },
             {
               "id": "csc376.u01.t02.s06",
-              "title": "error handler"
+              "title": "Error handler"
             }
           ]
         }
@@ -108,7 +108,7 @@
           "subtopics": [
             {
               "id": "csc376.u02.t02.s01",
-              "title": "Its role"
+              "title": "Role of Syntax Analysis"
             },
             {
               "id": "csc376.u02.t02.s02",

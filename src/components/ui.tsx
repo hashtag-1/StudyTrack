@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, ChevronDown, Loader2, AlertTriangle, MoreHorizontal, X } from 'lucide-react'
 import { useSave } from '../context/SaveContext'
 
@@ -50,30 +51,41 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
   )
 }
 
-/** Small popover menu. */
+/** Small popover menu. Rendered in a portal with fixed positioning so cards can never clip it; flips upward near the bottom edge. */
 export function Menu({ items, label = 'More actions' }: { items: ({ label: string; onClick: () => void; disabled?: boolean; checked?: boolean } | 'sep')[]; label?: string }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState<{ top?: number; bottom?: number; right: number } | null>(null)
+  const btn = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const open = pos !== null
+  const toggle = () => {
+    if (open) return setPos(null)
+    const r = btn.current!.getBoundingClientRect()
+    const right = Math.max(8, window.innerWidth - r.right)
+    setPos(window.innerHeight - r.bottom < 300 ? { bottom: window.innerHeight - r.top + 4, right } : { top: r.bottom + 4, right })
+  }
   useEffect(() => {
     if (!open) return
-    const close = (e: MouseEvent | KeyboardEvent) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false) }
-    document.addEventListener('mousedown', close); document.addEventListener('keydown', close)
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close) }
+    const close = () => setPos(null)
+    const onDown = (e: MouseEvent) => { if (!panel.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) close() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    document.addEventListener('mousedown', onDown); document.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', close, true); window.addEventListener('resize', close)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close) }
   }, [open])
   return (
-    <div className="relative" ref={ref}>
-      <button className="btn btn-ghost btn-sm" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}><MoreHorizontal className="h-4 w-4" /></button>
-      {open && (
-        <div role="menu" className="absolute right-0 z-30 mt-1 w-48 rounded-md border border-neutral-200 bg-white py-1 text-sm shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
+    <>
+      <button ref={btn} className="btn btn-ghost btn-sm" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={toggle}><MoreHorizontal className="h-4 w-4" /></button>
+      {pos && createPortal(
+        <div ref={panel} role="menu" style={{ position: 'fixed', top: pos.top, bottom: pos.bottom, right: pos.right }}
+          className="z-50 w-52 rounded-md border border-neutral-200 bg-white py-1 text-sm shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
           {items.map((it, i) => it === 'sep' ? <div key={i} className="my-1 border-t border-neutral-200 dark:border-neutral-800" /> : (
-            <button key={i} role="menuitem" disabled={it.disabled} onClick={() => { setOpen(false); it.onClick() }}
+            <button key={i} role="menuitem" disabled={it.disabled} onClick={() => { setPos(null); it.onClick() }}
               className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left hover:bg-neutral-100 disabled:opacity-40 dark:hover:bg-neutral-800">
               {it.label}{it.checked && <Check className="h-3.5 w-3.5" />}
             </button>
           ))}
-        </div>
-      )}
-    </div>
+        </div>, document.body)}
+    </>
   )
 }
 

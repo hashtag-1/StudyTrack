@@ -63,19 +63,19 @@
         },
         {
           "id": "csc378.u01.t11",
-          "title": "applying polymorphism in code extensibility"
+          "title": "Applying polymorphism in code extensibility"
         },
         {
           "id": "csc378.u01.t12",
-          "title": "structs and enums"
+          "title": "Structs and enums"
         },
         {
           "id": "csc378.u01.t13",
-          "title": "abstract class sealed class"
+          "title": "Abstract class sealed class"
         },
         {
           "id": "csc378.u01.t14",
-          "title": "interface"
+          "title": "Interface"
         },
         {
           "id": "csc378.u01.t15",
@@ -343,7 +343,7 @@
             },
             {
               "id": "csc378.u05.t04.s02",
-              "title": "data models and data context"
+              "title": "Data models and data context"
             }
           ]
         },

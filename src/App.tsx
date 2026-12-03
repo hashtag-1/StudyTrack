@@ -3,7 +3,6 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { SaveProvider } from './context/SaveContext'
 import { AppProvider, useApp } from './context/AppContext'
 import { StudyProvider, useStudy } from './context/StudyContext'
-import { TimerProvider } from './context/TimerContext'
 import { isConfigured } from './lib/supabase'
 import { ErrorBox, Spinner } from './components/ui'
 import AppLayout from './layouts/AppLayout'
@@ -23,7 +22,7 @@ function StudyGate() {
   if (loading) return <Spinner label="Loading your progress…" />
   if (error) return <div className="mx-auto max-w-lg p-6"><ErrorBox title="Could not load your progress" action={<button className="btn" onClick={() => void refresh()}>Try again</button>}>{error}</ErrorBox></div>
   return (
-    <TimerProvider>
+    <>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Dashboard />} />
@@ -36,7 +35,7 @@ function StudyGate() {
           <Route path="*" element={<Dashboard />} />
         </Route>
       </Routes>
-    </TimerProvider>
+    </>
   )
 }
 

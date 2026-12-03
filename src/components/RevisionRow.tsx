@@ -18,7 +18,7 @@ export function RevisionRow({ sub, today, lastRevision, detailed }: { sub: Subto
           <StageBadge stage={p.stage} short />
           {detailed && <span>Last revision {formatDate(lastRevision)}</span>}
           <span className={overdue ? 'font-medium text-red-600' : ''}>Next {formatDate(p.next_revision_date)}{overdue ? ' (overdue)' : ''}</span>
-          {detailed && <><span>Priority: {p.priority}</span><span>Confidence: {p.confidence}</span></>}
+          {detailed && <span>Confidence: {p.confidence}</span>}
         </div>
       </div>
       <button className="btn btn-sm shrink-0 self-end sm:self-center" onClick={() => advance(sub)} disabled={p.stage >= 4}>

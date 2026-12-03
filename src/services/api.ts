@@ -3,7 +3,7 @@ import type { BackupFile } from '../lib/backup'
 import { db } from '../lib/supabase'
 import { toAppError } from '../lib/errors'
 import type {
-  HistoryRow, PlanItemRow, PlanStatus, ProfileRow, ProgressRow, SessionRow, SettingsRow, Stage, EventType, Priority, Confidence,
+  HistoryRow, PlanItemRow, PlanStatus, ProfileRow, ProgressRow, SettingsRow, Stage, EventType, Confidence,
 } from '../database/types'
 import type { SubtopicRef } from '../types/syllabus'
 
@@ -49,8 +49,6 @@ export const fetchHistory = (semesterId: string) =>
   run<HistoryRow[]>(db().from('revision_history').select('*').eq('semester_id', semesterId).order('occurred_at', { ascending: true }))
 export const fetchPlanItems = (semesterId: string) =>
   run<PlanItemRow[]>(db().from('daily_study_plan_items').select('*').eq('semester_id', semesterId).order('plan_date').order('sort_order'))
-export const fetchSessions = (semesterId: string) =>
-  run<SessionRow[]>(db().from('study_sessions').select('*').eq('semester_id', semesterId).order('started_at'))
 
 export const setTopicStage = (a: {
   sub: SubtopicRef; target: Stage; eventType: EventType; eventId: string; nextDate: string | null; expectedVersion: number | null
@@ -59,7 +57,7 @@ export const setTopicStage = (a: {
   p_subtopic_id: a.sub.id, p_target_stage: a.target, p_event_type: a.eventType, p_client_event_id: a.eventId,
   p_next_revision_date: a.nextDate, p_expected_version: a.expectedVersion,
 }))
-export const setTopicMeta = (userId: string, sub: SubtopicRef, patch: { priority?: Priority; confidence?: Confidence }) =>
+export const setTopicMeta = (userId: string, sub: SubtopicRef, patch: { confidence?: Confidence }) =>
   run<ProgressRow>(db().from('topic_progress').upsert({
     user_id: userId, semester_id: sub.semesterId, subject_id: sub.subjectId, unit_id: sub.unitId, topic_id: sub.topicId, subtopic_id: sub.id, ...patch,
   }, { onConflict: 'user_id,subtopic_id' }).select().single())
@@ -72,17 +70,12 @@ export const setPlanItemStatus = (id: string, status: PlanStatus) =>
 export const carryForward = (id: string, date: string) =>
   run<{ item: PlanItemRow; created: PlanItemRow }>(db().rpc('carry_forward_plan_item', { p_item_id: id, p_target_date: date }))
 
-export const saveSession = (userId: string, s: SessionRow) =>
-  run<SessionRow>(db().from('study_sessions').upsert({ user_id: userId, ...s }, { onConflict: 'user_id,client_id', ignoreDuplicates: true }).select().maybeSingle())
-    .then((r) => r ?? s)
-
 // ── backup / restore ──
 export async function exportBackup(userId: string): Promise<Omit<BackupFile, 'format' | 'version' | 'exportedAt'>> {
-  const [progress, revisionHistory, planItems, sessions, settings] = await Promise.all([
+  const [progress, revisionHistory, planItems, settings] = await Promise.all([
     run<ProgressRow[]>(db().from('topic_progress').select('*').eq('user_id', userId)),
     run<HistoryRow[]>(db().from('revision_history').select('*').eq('user_id', userId).order('occurred_at')),
     run<PlanItemRow[]>(db().from('daily_study_plan_items').select('*').eq('user_id', userId).order('plan_date')),
-    run<SessionRow[]>(db().from('study_sessions').select('*').eq('user_id', userId).order('started_at')),
     fetchSettings(userId),
   ])
   const strip = <T extends object>(r: T, drop: string[]) => Object.fromEntries(Object.entries(r).filter(([k]) => !drop.includes(k))) as T
@@ -90,12 +83,11 @@ export async function exportBackup(userId: string): Promise<Omit<BackupFile, 'fo
     progress: progress.map((r) => strip(r, ['id', 'user_id', 'created_at'])),
     revisionHistory: revisionHistory.map((r) => strip(r, ['id', 'user_id', 'created_at'])),
     planItems: planItems.map((r) => strip(r, ['id', 'plan_id', 'user_id', 'created_at', 'updated_at'])),
-    sessions: sessions.map((r) => strip(r, ['id', 'user_id', 'created_at'])),
-    settings: { theme: settings.theme, stage_colors: settings.stage_colors, revision_intervals: settings.revision_intervals, daily_target_minutes: settings.daily_target_minutes, updated_at: settings.updated_at },
+    settings: { theme: settings.theme, stage_colors: settings.stage_colors, revision_intervals: settings.revision_intervals, updated_at: settings.updated_at },
   }
 }
 
-export interface ImportSummary { progressApplied: number; progressSkipped: number; history: number; planItems: number; sessions: number; settings: boolean }
+export interface ImportSummary { progressApplied: number; progressSkipped: number; history: number; planItems: number; settings: boolean }
 /** Applies a validated backup. Never overwrites newer server records; duplicates are ignored via natural keys. */
 export async function importBackup(userId: string, data: BackupFile, serverProgress: Map<string, ProgressRow>, serverSettings: SettingsRow | null,
   plan: { apply: ProgressRow[]; skipped: ProgressRow[] }): Promise<ImportSummary> {
@@ -104,7 +96,7 @@ export async function importBackup(userId: string, data: BackupFile, serverProgr
   for (const part of chunk(plan.apply))
     await run(db().from('topic_progress').upsert(part.map((p) => ({
       user_id: userId, semester_id: p.semester_id, subject_id: p.subject_id, unit_id: p.unit_id, topic_id: p.topic_id, subtopic_id: p.subtopic_id,
-      stage: p.stage, priority: p.priority, confidence: p.confidence, last_studied_at: p.last_studied_at, next_revision_date: p.next_revision_date,
+      stage: p.stage, confidence: p.confidence, last_studied_at: p.last_studied_at, next_revision_date: p.next_revision_date,
       completed_at: p.completed_at, version: (p.version ?? 0) + 1,
     })), { onConflict: 'user_id,subtopic_id' }))
   for (const part of chunk(data.revisionHistory))
@@ -125,11 +117,6 @@ export async function importBackup(userId: string, data: BackupFile, serverProgr
         await run(db().from('daily_study_plan_items').update({ status: it.status, studied_at: it.studied_at ?? null }).eq('id', target.id))
     }
   }
-  for (const part of chunk(data.sessions))
-    await run(db().from('study_sessions').upsert(part.map((s) => ({
-      user_id: userId, client_id: s.client_id, semester_id: s.semester_id, subject_id: s.subject_id, started_at: s.started_at,
-      ended_at: s.ended_at, duration_seconds: s.duration_seconds, session_date: s.session_date,
-    })), { onConflict: 'user_id,client_id', ignoreDuplicates: true }))
   let settingsApplied = false
   if (data.settings && (!serverSettings?.updated_at || !data.settings.updated_at || Date.parse(data.settings.updated_at) > Date.parse(serverSettings.updated_at))) {
     const { updated_at: _u, ...s } = data.settings
@@ -137,6 +124,8 @@ export async function importBackup(userId: string, data: BackupFile, serverProgr
     await saveSettings(userId, s)
     settingsApplied = true
   }
-  return { progressApplied: plan.apply.length, progressSkipped: plan.skipped.length, history: data.revisionHistory.length,
-    planItems: data.planItems.length, sessions: data.sessions.length, settings: settingsApplied }
+  return {
+    progressApplied: plan.apply.length, progressSkipped: plan.skipped.length, history: data.revisionHistory.length,
+    planItems: data.planItems.length, settings: settingsApplied
+  }
 }

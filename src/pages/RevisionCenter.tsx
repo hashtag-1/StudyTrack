@@ -37,7 +37,7 @@ export default function RevisionCenter() {
   return (
     <>
       <PageHeader title="Revision Center" sub={hint[tab]} />
-      <Tabs value={tab} onChange={setTab} items={items} />
+      <Tabs value={tab} onChange={setTab} items={[{ id: 'today', label: 'Today’s list', count: todays.length }, { id: 'plan', label: 'Plan ahead' }]} />
       <div className="card">
         {list.length ? <div className="divide-y divide-neutral-200 dark:divide-neutral-800">{list.map((s) => <RevisionRow key={s.id} sub={s} today={today} lastRevision={lastRev.get(s.id)} detailed />)}</div>
           : <Empty>Nothing here right now.</Empty>}

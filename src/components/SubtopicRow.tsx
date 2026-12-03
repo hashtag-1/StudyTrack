@@ -2,9 +2,9 @@ import { ChevronsRight } from 'lucide-react'
 import { useStudy } from '../context/StudyContext'
 import { StageBadge } from './StageBadge'
 import { Menu } from './ui'
-import { CONFIDENCES, PRIORITIES, STAGES } from '../lib/progress'
+import { CONFIDENCES, STAGES } from '../lib/progress'
 import { formatDate } from '../lib/dates'
-import type { Confidence, Priority, Stage } from '../database/types'
+import type { Confidence, Stage } from '../database/types'
 import { unitLabel, type SubtopicRef } from '../types/syllabus'
 
 interface Props {
@@ -32,11 +32,6 @@ export function SubtopicRow({ sub, showPath, select, hideControls }: Props) {
           {!hideControls && (
             <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs muted">
               <StageBadge stage={stage} short />
-              <label className="flex items-center gap-1">Priority
-                <select className="select-sm" value={p.priority} onChange={(e) => setMeta(sub, { priority: e.target.value as Priority })} aria-label={`Priority for ${sub.title}`}>
-                  {PRIORITIES.map((x) => <option key={x} value={x}>{cap(x)}</option>)}
-                </select>
-              </label>
               <label className="flex items-center gap-1">Confidence
                 <select className="select-sm" value={p.confidence} onChange={(e) => setMeta(sub, { confidence: e.target.value as Confidence })} aria-label={`Confidence for ${sub.title}`}>
                   {CONFIDENCES.map((x) => <option key={x} value={x}>{cap(x)}</option>)}
@@ -50,7 +45,7 @@ export function SubtopicRow({ sub, showPath, select, hideControls }: Props) {
       </div>
       {!hideControls && (
         <div className="flex shrink-0 items-center gap-1 self-end sm:self-center">
-          <button className="btn btn-sm" disabled={stage >= 4} onClick={() => advance(sub)}>
+          <button className="btn btn-sm w-full min-w-[10.5rem] sm:w-44" disabled={stage >= 4} onClick={() => advance(sub)}>
             {stage >= 4 ? 'Fully revised' : <>{STAGES[stage].action}<ChevronsRight className="h-3.5 w-3.5" /></>}
           </button>
           <Menu items={[

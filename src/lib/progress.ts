@@ -1,4 +1,4 @@
-import type { Confidence, EventType, Priority, ProgressRow, Stage } from '../database/types'
+import type { Confidence, EventType, ProgressRow, Stage } from '../database/types'
 import { addDays } from './dates'
 
 export const STAGES: { id: Stage; label: string; short: string; action: string }[] = [
@@ -10,13 +10,12 @@ export const STAGES: { id: Stage; label: string; short: string; action: string }
 ]
 export const DEFAULT_STAGE_COLORS: Record<string, string> = { '0': '#9ca3af', '1': '#3b82f6', '2': '#eab308', '3': '#f97316', '4': '#22c55e' }
 export const DEFAULT_INTERVALS = [1, 3, 7]
-export const PRIORITIES: Priority[] = ['high', 'medium', 'low']
 export const CONFIDENCES: Confidence[] = ['weak', 'average', 'strong']
 export const NEGLECT_DAYS = 14
 
 export const defaultProgress = (sub: { id: string; semesterId: string; subjectId: string; unitId: string; topicId: string }): ProgressRow => ({
   semester_id: sub.semesterId, subject_id: sub.subjectId, unit_id: sub.unitId, topic_id: sub.topicId, subtopic_id: sub.id,
-  stage: 0, priority: 'medium', confidence: 'weak', last_studied_at: null, next_revision_date: null, completed_at: null,
+  stage: 0, confidence: 'weak', last_studied_at: null, next_revision_date: null, completed_at: null,
   version: 0, updated_at: null,
 })
 

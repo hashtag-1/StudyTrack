@@ -1,4 +1,3 @@
-export type Priority = 'high' | 'medium' | 'low'
 export type Confidence = 'weak' | 'average' | 'strong'
 export type Stage = 0 | 1 | 2 | 3 | 4
 export type EventType = 'advance' | 'manual' | 'backward' | 'reset'
@@ -11,11 +10,11 @@ export interface ProfileRow {
 }
 export interface SettingsRow {
   user_id: string; theme: Theme; stage_colors: Record<string, string>; revision_intervals: number[]
-  daily_target_minutes: number; timezone: string | null; updated_at?: string
+  timezone: string | null; updated_at?: string
 }
 export interface ProgressRow {
   id?: string; user_id?: string; semester_id: string; subject_id: string; unit_id: string; topic_id: string; subtopic_id: string
-  stage: Stage; priority: Priority; confidence: Confidence
+  stage: Stage; confidence: Confidence
   last_studied_at: string | null; next_revision_date: string | null; completed_at: string | null
   version: number; created_at?: string; updated_at: string | null
 }
@@ -28,7 +27,4 @@ export interface PlanItemRow {
   subject_id: string; unit_id: string; topic_id: string; subtopic_id: string
   status: PlanStatus; studied_at: string | null; sort_order: number; created_at?: string; updated_at?: string
 }
-export interface SessionRow {
-  id?: string; client_id: string; semester_id: string; subject_id: string | null
-  started_at: string; ended_at: string; duration_seconds: number; session_date: string
-}
+

@@ -9,15 +9,15 @@ import { useStats } from '../hooks/useStats'
 import { useToday } from '../hooks/useToday'
 import { activityByDate, computeStreak, lastRevisionDates, pct } from '../lib/stats'
 import { isDue } from '../lib/progress'
-import { formatDate, formatDuration } from '../lib/dates'
+import { formatDate } from '../lib/dates'
 import { useMemo } from 'react'
 
 export default function Dashboard() {
-  const { semester, settings } = useApp()
-  const { getProgress, planItems, history, sessions } = useStudy()
+  const { semester } = useApp()
+  const { getProgress, planItems, history } = useStudy()
   const { overall, bySubject } = useStats()
   const today = useToday()
-  const act = useMemo(() => activityByDate(history, planItems, sessions), [history, planItems, sessions])
+  const act = useMemo(() => activityByDate(history, planItems), [history, planItems])
   const todayAct = act.get(today)
   const streak = computeStreak(act, today)
   const lastRev = useMemo(() => lastRevisionDates(history), [history])
@@ -29,8 +29,6 @@ export default function Dashboard() {
   const recent = semester.subtopics.map((s) => ({ s, p: getProgress(s) })).filter((x) => x.p.updated_at && (x.p.stage > 0 || x.p.last_studied_at))
     .sort((a, b) => (b.p.updated_at ?? '').localeCompare(a.p.updated_at ?? '')).slice(0, 6)
   const c = overall.counts
-  const targetSec = settings.daily_target_minutes * 60
-  const doneSec = todayAct?.seconds ?? 0
 
   return (
     <>
@@ -83,9 +81,7 @@ export default function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="card card-pad" aria-label="Daily study activity">
           <h2 className="h-section mb-2">Daily study activity</h2>
-          <div className="mb-1 flex justify-between text-xs muted"><span>Study time today</span><span>{formatDuration(doneSec)} of {formatDuration(targetSec)}</span></div>
-          <ProgressBar value={pct(doneSec, targetSec)} />
-          <div className="mt-3 grid grid-cols-3 gap-2"><Stat label="Studied" value={todayAct?.studied ?? 0} /><Stat label="Revised" value={todayAct?.revised ?? 0} /><Stat label="Streak" value={`${streak}d`} /></div>
+          <div className="grid grid-cols-3 gap-2"><Stat label="Studied today" value={(todayAct?.studied ?? 0) + (todayAct?.completed ?? 0)} /><Stat label="Revised today" value={todayAct?.revised ?? 0} /><Stat label="Streak" value={`${streak}d`} /></div>
         </section>
         <section className="card card-pad" aria-label="Semester readiness">
           <h2 className="h-section mb-2">Semester readiness</h2>

@@ -20,10 +20,6 @@ export function FilterBar({ query, onQuery, filters, onFilters }: { query: strin
           <select className="select-sm" value={String(filters.stage)} onChange={(e) => set('stage', e.target.value === 'any' ? 'any' : (Number(e.target.value) as Stage))}>
             <option value="any">Any</option>{STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select></label>
-        <label className="flex items-center gap-1">Priority
-          <select className="select-sm" value={filters.priority} onChange={(e) => set('priority', e.target.value as Filters['priority'])}>
-            <option value="any">Any</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
-          </select></label>
         <label className="flex items-center gap-1">Confidence
           <select className="select-sm" value={filters.confidence} onChange={(e) => set('confidence', e.target.value as Filters['confidence'])}>
             <option value="any">Any</option><option value="weak">Weak</option><option value="average">Average</option><option value="strong">Strong</option>

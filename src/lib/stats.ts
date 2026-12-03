@@ -1,4 +1,4 @@
-import type { HistoryRow, PlanItemRow, ProgressRow, SessionRow } from '../database/types'
+import type { HistoryRow, PlanItemRow, ProgressRow } from '../database/types'
 import type { SubtopicRef } from '../types/syllabus'
 import { addDays, diffDays, localDateOf, weekStart } from './dates'
 import { NEGLECT_DAYS } from './progress'
@@ -17,10 +17,10 @@ export function countStages(items: { stage: number }[]): Counts {
 }
 export const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 
-export interface DayActivity { date: string; studied: number; completed: number; revised: number; seconds: number }
-const blank = (date: string): DayActivity => ({ date, studied: 0, completed: 0, revised: 0, seconds: 0 })
+export interface DayActivity { date: string; studied: number; completed: number; revised: number }
+const blank = (date: string): DayActivity => ({ date, studied: 0, completed: 0, revised: 0 })
 /** Per-day activity map built from stored records only. */
-export function activityByDate(history: HistoryRow[], items: PlanItemRow[], sessions: SessionRow[]): Map<string, DayActivity> {
+export function activityByDate(history: HistoryRow[], items: PlanItemRow[]): Map<string, DayActivity> {
   const m = new Map<string, DayActivity>()
   const get = (d: string) => { let x = m.get(d); if (!x) { x = blank(d); m.set(d, x) } return x }
   for (const h of history) {
@@ -30,10 +30,9 @@ export function activityByDate(history: HistoryRow[], items: PlanItemRow[], sess
     else if (h.to_stage >= 2) a.revised++
   }
   for (const i of items) if (i.status === 'studied' && i.studied_at) get(localDateOf(i.studied_at)).studied++
-  for (const s of sessions) get(s.session_date).seconds += s.duration_seconds
   return m
 }
-export const hasActivity = (a: DayActivity) => a.studied + a.completed + a.revised > 0 || a.seconds > 0
+export const hasActivity = (a: DayActivity) => a.studied + a.completed + a.revised > 0
 
 export function computeStreak(act: Map<string, DayActivity>, today: string): number {
   const active = (d: string) => { const a = act.get(d); return !!a && hasActivity(a) }
@@ -49,8 +48,8 @@ export function lastWeeks(act: Map<string, DayActivity>, today: string, n: numbe
   const start = weekStart(today)
   return Array.from({ length: n }, (_, i) => {
     const ws = addDays(start, (i - n + 1) * 7)
-    const w = { weekStart: ws, studied: 0, completed: 0, revised: 0, seconds: 0 }
-    for (let d = 0; d < 7; d++) { const a = act.get(addDays(ws, d)); if (a) { w.studied += a.studied; w.completed += a.completed; w.revised += a.revised; w.seconds += a.seconds } }
+    const w = { weekStart: ws, studied: 0, completed: 0, revised: 0 }
+    for (let d = 0; d < 7; d++) { const a = act.get(addDays(ws, d)); if (a) { w.studied += a.studied; w.completed += a.completed; w.revised += a.revised } }
     return w
   })
 }
@@ -62,7 +61,7 @@ export function lastRevisionDates(history: HistoryRow[]): Map<string, string> {
 }
 export interface Neglected { ref: SubtopicRef; progress: ProgressRow; reason: string }
 export function detectNeglected(subs: SubtopicRef[], get: (s: SubtopicRef) => ProgressRow, today: string) {
-  const stale: Neglected[] = [], weak: Neglected[] = [], highPriority: Neglected[] = []
+  const stale: Neglected[] = [], weak: Neglected[] = []
   for (const ref of subs) {
     const p = get(ref)
     if (p.stage >= 1 && p.last_studied_at) {
@@ -70,8 +69,6 @@ export function detectNeglected(subs: SubtopicRef[], get: (s: SubtopicRef) => Pr
       if (days >= NEGLECT_DAYS) stale.push({ ref, progress: p, reason: `Not studied for ${days} days` })
     }
     if (p.stage >= 1 && p.confidence === 'weak') weak.push({ ref, progress: p, reason: 'Weak confidence' })
-    if (p.priority === 'high' && p.stage < 4) highPriority.push({ ref, progress: p, reason: p.stage === 0 ? 'High priority, not started' : 'High priority, revision incomplete' })
   }
-  highPriority.sort((a, b) => a.progress.stage - b.progress.stage)
-  return { stale, weak, highPriority }
+  return { stale, weak }
 }

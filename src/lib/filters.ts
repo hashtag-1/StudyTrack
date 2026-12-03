@@ -1,21 +1,19 @@
-import type { Confidence, Priority, ProgressRow, Stage } from '../database/types'
+import type { Confidence, ProgressRow, Stage } from '../database/types'
 import type { SemesterData, SubtopicRef } from '../types/syllabus'
 import { unitLabel } from '../types/syllabus'
 
 export interface Filters {
   completion: 'any' | 'completed' | 'not-completed'
   stage: Stage | 'any'
-  priority: Priority | 'any'
   confidence: Confidence | 'any'
 }
-export const NO_FILTERS: Filters = { completion: 'any', stage: 'any', priority: 'any', confidence: 'any' }
+export const NO_FILTERS: Filters = { completion: 'any', stage: 'any', confidence: 'any' }
 export const hasFilters = (f: Filters) => Object.values(f).some((v) => v !== 'any')
 
 export function matchesFilters(p: ProgressRow, f: Filters): boolean {
   if (f.completion === 'completed' && p.stage < 1) return false
   if (f.completion === 'not-completed' && p.stage >= 1) return false
   if (f.stage !== 'any' && p.stage !== f.stage) return false
-  if (f.priority !== 'any' && p.priority !== f.priority) return false
   if (f.confidence !== 'any' && p.confidence !== f.confidence) return false
   return true
 }

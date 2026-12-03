@@ -6,22 +6,21 @@ import * as api from '../services/api'
 import { defaultProgress, eventTypeFor, nextRevisionDate } from '../lib/progress'
 import { todayStr } from '../lib/dates'
 import { planProgressMerge, validateBackup, type BackupFile, BACKUP_FORMAT, BACKUP_VERSION } from '../lib/backup'
-import type { Confidence, HistoryRow, PlanItemRow, PlanStatus, Priority, ProgressRow, SessionRow, Stage } from '../database/types'
+import type { Confidence, HistoryRow, PlanItemRow, PlanStatus, ProgressRow, Stage } from '../database/types'
 import type { SubtopicRef } from '../types/syllabus'
 
 interface StudyValue {
   loading: boolean; error: string | null
   progressMap: Map<string, ProgressRow>
   getProgress: (s: SubtopicRef) => ProgressRow
-  history: HistoryRow[]; planItems: PlanItemRow[]; sessions: SessionRow[]
+  history: HistoryRow[]; planItems: PlanItemRow[]
   setStage: (s: SubtopicRef, target: Stage) => void
   advance: (s: SubtopicRef) => void
-  setMeta: (s: SubtopicRef, patch: { priority?: Priority; confidence?: Confidence }) => void
+  setMeta: (s: SubtopicRef, patch: { confidence?: Confidence }) => void
   addToPlan: (date: string, subs: SubtopicRef[]) => Promise<void>
   removePlanItem: (id: string) => void
   setPlanItemStatus: (id: string, status: PlanStatus) => void
   carryForward: (id: string, date: string) => void
-  saveSession: (s: Omit<SessionRow, 'semester_id'>) => void
   refresh: () => Promise<void>
   exportBackup: () => Promise<BackupFile>
   previewBackup: (raw: unknown) => { ok: true; data: BackupFile; apply: number; skipped: number } | { ok: false; errors: string[] }
@@ -37,7 +36,6 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   const [progressMap, setProgressMap] = useState<Map<string, ProgressRow>>(new Map())
   const [history, setHistory] = useState<HistoryRow[]>([])
   const [planItems, setPlanItems] = useState<PlanItemRow[]>([])
-  const [sessions, setSessions] = useState<SessionRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const progressRef = useRef(progressMap)
@@ -46,9 +44,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     if (!semId) return
-    const [p, h, i, s] = await Promise.all([api.fetchProgress(semId), api.fetchHistory(semId), api.fetchPlanItems(semId), api.fetchSessions(semId)])
+    const [p, h, i] = await Promise.all([api.fetchProgress(semId), api.fetchHistory(semId), api.fetchPlanItems(semId)])
     setProgressMap(new Map(p.map((r) => [r.subtopic_id, r])))
-    setHistory(h); setPlanItems(i); setSessions(s)
+    setHistory(h); setPlanItems(i)
   }, [semId])
 
   useEffect(() => {
@@ -85,10 +83,14 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     const nowIso = new Date().toISOString()
     const nextDate = nextRevisionDate(target, settings.revision_intervals, todayStr())
     const expectedVersion = cur.version > 0 ? cur.version : null
-    put({ ...cur, stage: target, next_revision_date: nextDate, completed_at: target === 0 ? null : cur.completed_at ?? nowIso,
-      last_studied_at: target > from ? nowIso : cur.last_studied_at, version: (cur.version || 1) + 1, updated_at: nowIso })
-    const hist: HistoryRow = { id: eventId, client_event_id: eventId, subtopic_id: sub.id, subject_id: sub.subjectId, semester_id: sub.semesterId,
-      from_stage: from, to_stage: target, event_type: eventType, occurred_at: nowIso }
+    put({
+      ...cur, stage: target, next_revision_date: nextDate, completed_at: target === 0 ? null : cur.completed_at ?? nowIso,
+      last_studied_at: target > from ? nowIso : cur.last_studied_at, version: (cur.version || 1) + 1, updated_at: nowIso
+    })
+    const hist: HistoryRow = {
+      id: eventId, client_event_id: eventId, subtopic_id: sub.id, subject_id: sub.subjectId, semester_id: sub.semesterId,
+      from_stage: from, to_stage: target, event_type: eventType, occurred_at: nowIso
+    }
     setHistory((h) => [...h, hist])
     void track(`Update “${sub.title}”`, () => api.setTopicStage({ sub, target, eventType, eventId, nextDate, expectedVersion }), {
       onSuccess: mergeServer,
@@ -105,7 +107,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     if (cur < 4) setStage(sub, (cur + 1) as Stage)
   }, [setStage])
 
-  const setMeta = useCallback((sub: SubtopicRef, patch: { priority?: Priority; confidence?: Confidence }) => {
+  const setMeta = useCallback((sub: SubtopicRef, patch: { confidence?: Confidence }) => {
     if (!user) return
     const cur = progressRef.current.get(sub.id) ?? defaultProgress(sub)
     put({ ...cur, ...patch, version: cur.version || 1, updated_at: new Date().toISOString() })
@@ -144,15 +146,6 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     })
   }, [track])
 
-  const saveSession = useCallback((s: Omit<SessionRow, 'semester_id'>) => {
-    if (!user || !semId) return
-    const row: SessionRow = { ...s, semester_id: semId }
-    setSessions((l) => [...l, row])
-    void track('Save study session', () => api.saveSession(user.id, row), {
-      onFail: () => setSessions((l) => l.filter((x) => x.client_id !== row.client_id)),
-    })
-  }, [user, semId, track])
-
   const exportBackup = useCallback(async (): Promise<BackupFile> => {
     if (!user) throw new Error('Not signed in')
     const body = await api.exportBackup(user.id)
@@ -179,9 +172,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   }, [user, semId, settings, refresh, notify])
 
   const value = useMemo<StudyValue>(() => ({
-    loading, error, progressMap, getProgress, history, planItems, sessions, setStage, advance, setMeta, addToPlan, removePlanItem,
-    setPlanItemStatus, carryForward, saveSession, refresh, exportBackup, previewBackup, importBackup,
-  }), [loading, error, progressMap, getProgress, history, planItems, sessions, setStage, advance, setMeta, addToPlan, removePlanItem,
-    setPlanItemStatus, carryForward, saveSession, refresh, exportBackup, previewBackup, importBackup])
+    loading, error, progressMap, getProgress, history, planItems, setStage, advance, setMeta, addToPlan, removePlanItem,
+    setPlanItemStatus, carryForward, refresh, exportBackup, previewBackup, importBackup,
+  }), [loading, error, progressMap, getProgress, history, planItems, setStage, advance, setMeta, addToPlan, removePlanItem,
+    setPlanItemStatus, carryForward, refresh, exportBackup, previewBackup, importBackup])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

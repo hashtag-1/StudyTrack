@@ -23,7 +23,6 @@ export default function SettingsPage() {
   const { exportBackup, previewBackup, importBackup, progressMap } = useStudy()
   const [changing, setChanging] = useState(false)
   const [intervals, setIntervals] = useState<number[]>(settings.revision_intervals)
-  const [target, setTarget] = useState(settings.daily_target_minutes)
   const [colors, setColors] = useState<Record<string, string>>({ ...DEFAULT_STAGE_COLORS, ...settings.stage_colors })
   const [pending, setPending] = useState<{ data: BackupFile; apply: number; skipped: number } | null>(null)
   const [importErr, setImportErr] = useState<string[] | null>(null)
@@ -32,9 +31,7 @@ export default function SettingsPage() {
   const file = useRef<HTMLInputElement>(null)
 
   const intervalsValid = intervals.length === 3 && intervals.every((n) => Number.isInteger(n) && n >= 0 && n <= 365)
-  const targetValid = Number.isInteger(target) && target >= 5 && target <= 1440
   useDebounced(intervals, 600, (v) => { if (JSON.stringify(v) !== JSON.stringify(settings.revision_intervals)) updateSettings({ revision_intervals: v }) }, intervalsValid)
-  useDebounced(target, 600, (v) => { if (v !== settings.daily_target_minutes) updateSettings({ daily_target_minutes: v }) }, targetValid)
   useDebounced(colors, 600, (v) => { const c = Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== DEFAULT_STAGE_COLORS[k])); if (JSON.stringify(c) !== JSON.stringify(settings.stage_colors)) updateSettings({ stage_colors: c }) }, true)
 
   const doExport = async () => {
@@ -66,8 +63,6 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
       <Section title="Semester">
         <p className="text-sm">{semester?.curriculum.name} · {semester?.name}</p>
-        <p className="mt-1 text-xs muted">Curriculum version: {semester?.curriculum.version}. {semester?.curriculum.verification === 'needs-manual-verification' && <span className="font-medium text-amber-600">Needs manual verification against the official TU syllabus.</span>}</p>
-        {semester?.curriculum.sources.map((s) => <p key={s.title} className="mt-1 text-xs muted">Source: {s.title}. {s.reference}</p>)}
         {orphans > 0 && <p className="mt-1 text-xs muted">{orphans} saved progress records refer to topics no longer in the syllabus. They are kept, not deleted.</p>}
         <button className="btn mt-3" onClick={() => setChanging((c) => !c)}>{changing ? 'Cancel' : 'Change semester'}</button>
         {changing && <div className="mt-3"><Onboarding onDone={() => setChanging(false)} /></div>}
@@ -91,13 +86,8 @@ export default function SettingsPage() {
         <p className="mt-1 text-xs muted">Applies to revisions you complete from now on.</p>
       </Section>
 
-      <Section title="Daily study target">
-        <label className="text-xs">Minutes per day<input type="number" min={5} max={1440} className="input mt-1 max-w-[10rem]" value={Number.isNaN(target) ? '' : target} onChange={(e) => setTarget(e.target.valueAsNumber)} /></label>
-        {!targetValid && <p className="mt-1 text-xs text-red-600">Enter a whole number from 5 to 1440.</p>}
-      </Section>
-
       <Section title="Backup and restore">
-        <p className="mb-3 text-xs muted">Exports your progress, revision history, daily plans, study sessions and settings. Restoring never overwrites newer records and ignores duplicates.</p>
+        <p className="mb-3 text-xs muted">Exports your progress, revision history, daily plans and settings. Restoring never overwrites newer records and ignores duplicates.</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn" onClick={doExport} disabled={busy}><Download className="h-4 w-4" />Export backup</button>
           <button className="btn" onClick={() => file.current?.click()} disabled={busy}><Upload className="h-4 w-4" />Import backup</button>
@@ -107,7 +97,7 @@ export default function SettingsPage() {
         {pending && (
           <div className="mt-3 rounded-md border border-neutral-200 p-3 text-sm dark:border-neutral-800">
             <p>Backup from {new Date(pending.data.exportedAt).toLocaleString()} is valid.</p>
-            <p className="text-xs muted">{pending.apply} progress records will be restored, {pending.skipped} skipped because your current data is newer. {pending.data.revisionHistory.length} history entries, {pending.data.planItems.length} plan items and {pending.data.sessions.length} sessions will be merged without duplicates.</p>
+            <p className="text-xs muted">{pending.apply} progress records will be restored, {pending.skipped} skipped because your current data is newer. {pending.data.revisionHistory.length} history entries and {pending.data.planItems.length} plan items will be merged without duplicates.</p>
             <div className="mt-2 flex gap-2"><button className="btn btn-primary btn-sm" onClick={confirmImport} disabled={busy}>Restore</button><button className="btn btn-sm" onClick={() => setPending(null)}>Cancel</button></div>
           </div>)}
         {summary && <p className="mt-3 text-sm text-green-600">Restored {summary.progressApplied} progress records; {summary.progressSkipped} skipped as newer on the server.</p>}
