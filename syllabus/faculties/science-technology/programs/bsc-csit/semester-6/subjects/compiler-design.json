@@ -21,7 +21,7 @@
     {
       "id": "csc376.u01",
       "number": 1,
-      "title": null,
+      "title": "Introduction to Compiler",
       "hours": 3,
       "topics": [
         {
@@ -73,7 +73,7 @@
     {
       "id": "csc376.u02",
       "number": 2,
-      "title": null,
+      "title": "Lexical Anlysis, Syntax Analysis, Semantic Analysis",
       "hours": 22,
       "topics": [
         {
@@ -191,7 +191,7 @@
     {
       "id": "csc376.u03",
       "number": 3,
-      "title": null,
+      "title": "Symbol Table Design and Runtime Storage Management",
       "hours": 4,
       "topics": [
         {
@@ -221,7 +221,7 @@
     {
       "id": "csc376.u04",
       "number": 4,
-      "title": null,
+      "title": "Intermediate Code Generator, Code Generator and Code Optimization",
       "hours": 16,
       "topics": [
         {
