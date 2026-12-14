@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "co-prac",
+  "code": "PRACTICAL",
+  "name": "Practical Examination",
+  "nature": "Practical",
+  "fullMarks": "50",
+  "passMarks": "25",
+  "examScheme": {
+    "phase": "Second phase (only for candidates who pass the written phase)",
+    "mode": "Practical",
+    "questions": 7,
+    "marks": 50,
+    "passMarks": 25,
+    "durationMinutes": 45,
+    "interview": { "marks": 30, "mode": "Oral" }
+  },
+  "courseDescription": "Practical examination: 7 questions, 50 marks, 45 minutes. Two typing tests (5 minutes each) plus five computer-skill tasks that share 35 minutes.",
+  "courseObjectives": [],
+  "extractionNotes": [
+    "The PDF lists the practical examination as seven topic areas with marks and time; it does not give a separate sub-syllabus. The five computer-skill areas correspond to Paper II lessons 3–7 (Word Processing, Electronic Spreadsheet, Database System, Presentation System, Web Designing)."
+  ],
+  "units": [
+    {
+      "id": "co-prac.u01",
+      "number": 1,
+      "title": "Practical Examination",
+      "questions": 7,
+      "marks": 50,
+      "minutes": 45,
+      "topics": [
+        { "id": "co-prac.u01.t01", "title": "Devanagari Typing", "questions": 1, "marks": 5, "minutes": 5, "typingScaleId": "co-prac.typing.devanagari" },
+        { "id": "co-prac.u01.t02", "title": "English Typing", "questions": 1, "marks": 5, "minutes": 5, "typingScaleId": "co-prac.typing.english" },
+        { "id": "co-prac.u01.t03", "title": "Word processing", "questions": 1, "marks": 12, "sharedMinutes": 35 },
+        { "id": "co-prac.u01.t04", "title": "Electronic Spreadsheet", "questions": 1, "marks": 12, "sharedMinutes": 35 },
+        { "id": "co-prac.u01.t05", "title": "Database Management System", "questions": 1, "marks": 6, "sharedMinutes": 35 },
+        { "id": "co-prac.u01.t06", "title": "Presentation System", "questions": 1, "marks": 5, "sharedMinutes": 35 },
+        { "id": "co-prac.u01.t07", "title": "Web Page Designing", "questions": 1, "marks": 5, "sharedMinutes": 35 }
+      ]
+    }
+  ],
+  "typingSpeedScales": [
+    {
+      "id": "co-prac.typing.devanagari",
+      "language": "Devanagari (Nepali)",
+      "textWords": 200,
+      "durationMinutes": 5,
+      "maxMarks": 5,
+      "measure": "Correct words per minute (CWPM)",
+      "formula": "CWPM = (Total words typed − Wrong words) ÷ 5",
+      "bands": [
+        { "id": "co-prac.typing.dev.b01", "minCwpm": 0, "maxCwpm": 3.5, "marks": 0, "label": "Below 3.5 words/min" },
+        { "id": "co-prac.typing.dev.b02", "minCwpm": 3.5, "maxCwpm": 7, "marks": 0.5, "label": "3.5 to below 7 words/min" },
+        { "id": "co-prac.typing.dev.b03", "minCwpm": 7, "maxCwpm": 10.5, "marks": 1, "label": "7 to below 10.5 words/min" },
+        { "id": "co-prac.typing.dev.b04", "minCwpm": 10.5, "maxCwpm": 14, "marks": 1.5, "label": "10.5 to below 14 words/min" },
+        { "id": "co-prac.typing.dev.b05", "minCwpm": 14, "maxCwpm": 17.5, "marks": 2, "label": "14 to below 17.5 words/min" },
+        { "id": "co-prac.typing.dev.b06", "minCwpm": 17.5, "maxCwpm": 21, "marks": 2.5, "label": "17.5 to below 21 words/min" },
+        { "id": "co-prac.typing.dev.b07", "minCwpm": 21, "maxCwpm": 24.5, "marks": 3, "label": "21 to below 24.5 words/min" },
+        { "id": "co-prac.typing.dev.b08", "minCwpm": 24.5, "maxCwpm": 28, "marks": 3.5, "label": "24.5 to below 28 words/min" },
+        { "id": "co-prac.typing.dev.b09", "minCwpm": 28, "maxCwpm": 31.5, "marks": 4, "label": "28 to below 31.5 words/min" },
+        { "id": "co-prac.typing.dev.b10", "minCwpm": 31.5, "maxCwpm": 35, "marks": 4.5, "label": "31.5 to below 35 words/min" },
+        { "id": "co-prac.typing.dev.b11", "minCwpm": 35, "maxCwpm": null, "marks": 5, "label": "35 or more words/min" }
+      ]
+    },
+    {
+      "id": "co-prac.typing.english",
+      "language": "English",
+      "textWords": 225,
+      "durationMinutes": 5,
+      "maxMarks": 5,
+      "measure": "Correct words per minute (CWPM)",
+      "formula": "CWPM = (Total words typed − Wrong words) ÷ 5",
+      "bands": [
+        { "id": "co-prac.typing.eng.b01", "minCwpm": 0, "maxCwpm": 4, "marks": 0, "label": "Below 4 words/min" },
+        { "id": "co-prac.typing.eng.b02", "minCwpm": 4, "maxCwpm": 8, "marks": 0.5, "label": "4 to below 8 words/min" },
+        { "id": "co-prac.typing.eng.b03", "minCwpm": 8, "maxCwpm": 12, "marks": 1, "label": "8 to below 12 words/min" },
+        { "id": "co-prac.typing.eng.b04", "minCwpm": 12, "maxCwpm": 16, "marks": 1.5, "label": "12 to below 16 words/min" },
+        { "id": "co-prac.typing.eng.b05", "minCwpm": 16, "maxCwpm": 20, "marks": 2, "label": "16 to below 20 words/min" },
+        { "id": "co-prac.typing.eng.b06", "minCwpm": 20, "maxCwpm": 24, "marks": 2.5, "label": "20 to below 24 words/min" },
+        { "id": "co-prac.typing.eng.b07", "minCwpm": 24, "maxCwpm": 28, "marks": 3, "label": "24 to below 28 words/min" },
+        { "id": "co-prac.typing.eng.b08", "minCwpm": 28, "maxCwpm": 32, "marks": 3.5, "label": "28 to below 32 words/min" },
+        { "id": "co-prac.typing.eng.b09", "minCwpm": 32, "maxCwpm": 36, "marks": 4, "label": "32 to below 36 words/min" },
+        { "id": "co-prac.typing.eng.b10", "minCwpm": 36, "maxCwpm": 40, "marks": 4.5, "label": "36 to below 40 words/min" },
+        { "id": "co-prac.typing.eng.b11", "minCwpm": 40, "maxCwpm": null, "marks": 5, "label": "40 or more words/min" }
+      ]
+    }
+  ],
+  "typingNotes": [
+    "Each band includes its minimum speed and excludes its maximum (e.g. 7 to below 10.5 means 7 ≤ speed < 10.5).",
+    "Typed text is compared with the given text; missing punctuation is not counted as a word."
+  ],
+  "source": {
+    "title": "co_syllabus.pdf — Lok Sewa Aayog (Public Service Commission), Computer Operator / Data Entry Supervisor open competitive examination syllabus",
+    "reference": "Syllabus effective 2080/10/22 B.S. Supplied by the student; read from the PDF."
+  }
+}

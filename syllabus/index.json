@@ -19,6 +19,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "public-service-commission",
+      "name": "Public Service Commission (Lok Sewa Aayog)",
+      "shortName": "PSC",
+      "programs": [
+        {
+          "id": "computer-operator",
+          "name": "Computer Operator",
+          "semesters": [
+            {
+              "id": "computer-operator-exam",
+              "number": 1,
+              "name": "Open Competitive Examination",
+              "path": "faculties/public-service-commission/programs/computer-operator/exam/syllabus.json"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

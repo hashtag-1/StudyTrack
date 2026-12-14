@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "computer-operator-exam",
+  "facultyId": "public-service-commission",
+  "programId": "computer-operator",
+  "number": 1,
+  "name": "Open Competitive Examination",
+  "curriculum": {
+    "name": "Computer Operator / Data Entry Supervisor – Lok Sewa Aayog open competitive examination syllabus",
+    "version": "Effective 2080/10/22 B.S.",
+    "verification": "user-supplied",
+    "sources": [
+      {
+        "title": "co_syllabus.pdf — Lok Sewa Aayog (Public Service Commission), Computer Operator / Data Entry Supervisor open competitive examination syllabus",
+        "reference": "Syllabus effective 2080/10/22 B.S. Supplied by the student; read from the PDF."
+      }
+    ],
+    "notes": [
+      "Post: Nepal Miscellaneous Service, Non-gazetted First Class, Computer Operator / Data Entry Supervisor. Written phase 200 marks (Paper I 100 MCQ + Paper II 100 subjective); second phase Practical 50 + Interview 30.",
+      "Paper I General Awareness & Public Management (Part I) is not computer related and is not included here.",
+      "Paper I and Paper II are held separately on the same day. Answers may be written in Nepali or English.",
+      "MCQs: 20% of a question’s marks is deducted per wrong answer; calculators are not allowed; answer letters must be capital A, B, C, D.",
+      "Laws, Acts, rules and policies named in the syllabus are covered as amended up to 3 months before the exam date.",
+      "Only candidates who pass the written phase are called for the practical examination and interview."
+    ]
+  },
+  "subjects": [
+    { "id": "co-p1p2", "file": "paper-1-part-2/job-based-knowledge.json", "category": "core" },
+    { "id": "co-p2a", "file": "paper-2/section-a.json", "category": "core" },
+    { "id": "co-p2b", "file": "paper-2/section-b.json", "category": "core" },
+    { "id": "co-prac", "file": "practical-exam/practical-exam.json", "category": "core" }
+  ]
+}
